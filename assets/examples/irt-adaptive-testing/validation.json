@@ -1,0 +1,47 @@
+{
+  "tool": "validate_learning",
+  "schema_version": "1.0",
+  "input": "assets\\examples\\irt-adaptive-testing\\learning_session.json",
+  "mode": "standard",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 3,
+    "verdict": "pass"
+  },
+  "stats": {
+    "sources": 9,
+    "concept_chain": 4,
+    "sections": 7,
+    "answered_questions": 3,
+    "article": {
+      "cjk": 2454,
+      "non_whitespace": 5655,
+      "reference_urls": 9,
+      "missing_source_urls": 0
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "EVD008",
+      "severity": "info",
+      "path": "$.sources[2].source_type",
+      "message": "preprint source; mark it as a preprint in the article.",
+      "suggestion": "Do not present it as peer-reviewed."
+    },
+    {
+      "rule_id": "EVD008",
+      "severity": "info",
+      "path": "$.sources[6].source_type",
+      "message": "preprint source; mark it as a preprint in the article.",
+      "suggestion": "Do not present it as peer-reviewed."
+    },
+    {
+      "rule_id": "EVD008",
+      "severity": "info",
+      "path": "$.sources[7].source_type",
+      "message": "preprint source; mark it as a preprint in the article.",
+      "suggestion": "Do not present it as peer-reviewed."
+    }
+  ]
+}

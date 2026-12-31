@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "track": "learning",
+  "mode": "standard",
+  "language": "zh",
+  "date": "2026-12-24",
+  "title": "",
+  "project_context": "",
+  "summary": "",
+  "learning_roots": [
+    {
+      "label": "",
+      "index_path": "",
+      "kind": "project_archive"
+    }
+  ],
+  "dedup": {
+    "checked": true,
+    "covered_topics": [],
+    "overlap": [
+      {
+        "topic": "",
+        "status": "new",
+        "note": ""
+      }
+    ],
+    "decision": "new_topic",
+    "new_terms": []
+  },
+  "learner_state": {
+    "current_level": 1,
+    "known": [
+      {
+        "concept": "",
+        "evidence": "",
+        "confidence": "high"
+      }
+    ],
+    "emerging": [
+      {
+        "concept": "",
+        "evidence": "",
+        "status": "mentioned_not_taught"
+      }
+    ],
+    "unknown_unknowns": [
+      {
+        "term": "",
+        "why_new": "",
+        "source": "E1"
+      }
+    ],
+    "misconceptions": [],
+    "goals": []
+  },
+  "zpd": {
+    "target_difficulty": 2,
+    "anchor_concepts": [],
+    "frontier_concepts": [],
+    "bridge_concepts": [],
+    "prerequisites": [],
+    "why_in_zpd": "",
+    "too_far": [],
+    "agent_gaps": []
+  },
+  "concept_chain": [
+    {
+      "from": "case",
+      "to": "anchor",
+      "link": "",
+      "why_connected": "",
+      "where_it_breaks": ""
+    }
+  ],
+  "article_plan": {
+    "sections": [
+      {
+        "heading": "",
+        "purpose": "",
+        "key_claim": "",
+        "sources": []
+      }
+    ],
+    "counter_questions": [],
+    "answered_questions": [
+      {
+        "question": "",
+        "answer": "",
+        "sources": []
+      }
+    ],
+    "three_tiers": {
+      "independent": [],
+      "stretch": [],
+      "not_yet": []
+    },
+    "project_implications": [],
+    "agent_implications": []
+  },
+  "sources": [
+    {
+      "id": "E1",
+      "claim": "",
+      "citation": "",
+      "identifier": "doi:",
+      "url": "https://doi.org/",
+      "locator": "",
+      "quote": "",
+      "access": "abstract",
+      "verified": false,
+      "retrieved_at": "2026-12-24"
+    }
+  ],
+  "search_log": [
+    {
+      "query": "",
+      "tool": "",
+      "date": "2026-12-24",
+      "result": ""
+    }
+  ],
+  "bohrium": {
+    "used": false,
+    "knowledge_bases": [],
+    "tools": [],
+    "reason": ""
+  },
+  "adaptation": {
+    "review_schedule": [
+      {
+        "after_days": 1,
+        "prompt": ""
+      },
+      {
+        "after_days": 7,
+        "prompt": ""
+      },
+      {
+        "after_days": 30,
+        "prompt": ""
+      }
+    ],
+    "difficulty_rule": "",
+    "next_candidates": [],
+    "next_review_date": "2026-12-25"
+  },
+  "limitations": [],
+  "archive": {
+    "markdown_path": "",
+    "html_path": "",
+    "index_path": "",
+    "renderer": ""
+  },
+  "no_new_terms_reason": ""
+}

@@ -1,0 +1,45 @@
+{
+  "tool": "validate_expansion",
+  "schema_version": "1.0",
+  "input": "assets\\examples\\job-matching\\expansion.json",
+  "mode": "standard",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "verdict": "pass"
+  },
+  "stats": {
+    "assumptions": 3,
+    "boundaries": 4,
+    "boundary_types": 4,
+    "bridges": 3,
+    "stress_tests": 2,
+    "evidence": 4,
+    "search_log": 3
+  },
+  "bridge_scores": [
+    {
+      "id": "BR1",
+      "title": "用 CAT 的 Fisher 信息选题替代固定题量",
+      "priority": "P1",
+      "evidence_status": "plausible",
+      "weighted_score": 3.7
+    },
+    {
+      "id": "BR2",
+      "title": "把信号理论用于解释测评分数在简历筛选中的作用",
+      "priority": "P2",
+      "evidence_status": "speculative",
+      "weighted_score": 2.9
+    },
+    {
+      "id": "BR3",
+      "title": "用 NDCG 的排序视角重看测评分数的使用方式",
+      "priority": "P3",
+      "evidence_status": "speculative",
+      "weighted_score": 2.75
+    }
+  ],
+  "findings": []
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "2.0",
+  "updated_at": "2026-12-31T10:50:23+00:00",
+  "entries": [
+    {
+      "id": "20261231105023-1adc1c7559",
+      "timestamp": "2026-12-31T10:50:23+00:00",
+      "kind": "reading",
+      "source_domain": "cocoa_tempering",
+      "source_family": "food_fermentation",
+      "target_context": "用户想远离推荐系统与计算机概念，研读一篇 2025/2026 非计算机新论文并理解其启发",
+      "signatures": [
+        "phase_transition",
+        "hysteresis_recovery",
+        "timing_scheduling"
+      ],
+      "title": "Dimyristoylphosphoethanolamine Addition During Chocolate Manufacture Promotes Proper Tempering under Simple Cooling Conditions without Shear",
+      "doi": "10.1021/acs.cgd.5c00575",
+      "url": "https://doi.org/10.1021/acs.cgd.5c00575",
+      "access": "full_text",
+      "mechanism": "高熔点固态磷脂 DMPE 微粒经机械破碎暴露层状内表面，作为物理成核平台诱导可可脂生成 Form V、细化晶域并避免胶束诱导的晶格应变与裂纹，无需形成微胶束",
+      "disanalogy": "",
+      "native_concept": "",
+      "surprise": 4,
+      "status": "read",
+      "next_question": "在不施加 26°C 台面短时翻拌、仅靠石磨机分散 DMPE 后直接静态冷却的条件下，巧克力是否仍能抑制 44.3 Å Form IV 峰与微裂纹？"
+    },
+    {
+      "id": "20261231105023-70ad134e47",
+      "timestamp": "2026-12-31T10:50:23+00:00",
+      "kind": "bridge",
+      "source_domain": "cocoa_tempering",
+      "source_family": "food_fermentation",
+      "target_context": "非计算机意外回响：家庭厨房自制黑巧克力的简化调温与防起霜（源证据关联 reading id 20261231105023-1adc1c7559）",
+      "signatures": [
+        "phase_transition",
+        "hysteresis_recovery"
+      ],
+      "title": "高熔点固体种晶表面模板替代复杂调温曲线",
+      "doi": "",
+      "url": "",
+      "access": "full_text",
+      "mechanism": "固态高熔点微粒经破碎提供物理成核表面 → 家庭手工巧克力在简化降温曲线下优先形核并定向生成稳定晶型，减少低稳定晶型转化的起霜风险",
+      "disanalogy": "论文用纯 DMPE、石磨机 1 h 机械分散和 18°C、<10% 相对湿度恒温箱结晶 48 h；家庭厨房缺乏纯 DMPE、精确湿度控制与石磨剪切，普通种晶成分复杂且冰箱湿度波动大",
+      "native_concept": "家庭巧克力已有做法是隔水融化后降温至约 28–31°C、加入切碎的调温巧克力作种晶再注模；增量在于把重点从反复拉温动作转向种晶颗粒的预破碎细度、表面状态与分散均匀度",
+      "surprise": 4,
+      "status": "plausible",
+      "next_question": "家庭对照：同样降温曲线下，加预磨细调温巧克力种晶 vs 加未磨大块种晶 vs 不加种晶三组各做 5 块，28 天后表面白霜面积占比差异是否超过 10 个百分点？"
+    }
+  ]
+}

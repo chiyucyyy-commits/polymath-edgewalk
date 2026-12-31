@@ -1,0 +1,466 @@
+{
+  "schema_version": "1.0",
+  "track": "learning",
+  "mode": "standard",
+  "language": "zh",
+  "date": "2026-12-24",
+  "title": "一次只做一道刚刚好的题：项目反应理论与自适应测验",
+  "project_context": "CareerMatch 的 Holland 职业兴趣测评目前是固定题量，题量与测量精度、岗位推荐排序之间的关系没有被单独测量；RouteLab 在排线时也需要判断下一道题的难度；ModelEvalLab 需要一套可复现的模型评测流程。",
+  "summary": "这篇把 CareerMatch 的固定题量 Holland 测评、心理测量学的项目反应理论（IRT）与计算机化自适应测验（CAT）串起来，再用最近发展区（ZPD）和检索练习解释‘为什么下一道题要刚刚好’，并把同一条思路接到 RouteLab 的难度排线与 ModelEvalLab 的模型评测。目标是让读者能解释三参数模型与 Fisher 信息量，并判断项目是否值得先做一次离线 CAT 模拟。",
+  "learning_roots": [
+    {
+      "label": "CareerMatch",
+      "index_path": "docs/每日认知拓展/index.md",
+      "kind": "project_archive"
+    },
+    {
+      "label": "ModelEvalLab",
+      "index_path": "../ModelEvalLab/docs/每日认知拓展/index.md",
+      "kind": "project_archive"
+    },
+    {
+      "label": "DailyStudy",
+      "index_path": "../DailyStudy/认知拓展日课/ledger.md",
+      "kind": "project_archive"
+    }
+  ],
+  "dedup": {
+    "checked": true,
+    "covered_topics": [
+      "信度与效度",
+      "潜在类别分析",
+      "概化理论",
+      "选择偏倚与伯克森悖论",
+      "排序评估与 NDCG",
+      "验证与生成的难度不对称",
+      "辛普森悖论",
+      "古德哈特定律",
+      "布雷斯悖论",
+      "认知负荷理论",
+      "必要多样性"
+    ],
+    "overlap": [
+      {
+        "topic": "IRT 三参数模型",
+        "status": "new",
+        "note": "出现在 CareerMatch index.md 的下一档候选，但三处档案没有专篇；本文承接概化理论与排序评估，不重讲信度/效度。"
+      },
+      {
+        "topic": "认知负荷理论",
+        "status": "extension",
+        "note": "旧篇讲工作记忆容量；本文只在‘三档难度’处接回，不重复讲认知负荷的实验证据。"
+      }
+    ],
+    "decision": "new_topic",
+    "new_terms": [
+      "item characteristic curve",
+      "Fisher information",
+      "computerized adaptive testing"
+    ]
+  },
+  "learner_state": {
+    "current_level": 5,
+    "known": [
+      {
+        "concept": "概化理论",
+        "evidence": "docs/每日认知拓展/index.md 第 3 档",
+        "confidence": "high"
+      },
+      {
+        "concept": "排序评估与 NDCG",
+        "evidence": "docs/每日认知拓展/index.md 第 5 档",
+        "confidence": "high"
+      },
+      {
+        "concept": "选择偏倚与伯克森悖论",
+        "evidence": "docs/每日认知拓展/index.md 第 4 档",
+        "confidence": "medium"
+      }
+    ],
+    "emerging": [
+      {
+        "concept": "IRT 三参数模型",
+        "evidence": "docs/每日认知拓展/index.md 下一档候选",
+        "status": "mentioned_not_taught"
+      }
+    ],
+    "unknown_unknowns": [
+      {
+        "term": "item characteristic curve",
+        "why_new": "档案和项目文档里没有出现过；理解 IRT 的题目参数需要先看懂这条曲线。",
+        "source": "E2"
+      },
+      {
+        "term": "Fisher information",
+        "why_new": "项目里没有出现过；CAT 的选题规则就是围绕它展开的。",
+        "source": "E1"
+      },
+      {
+        "term": "computerized adaptive testing",
+        "why_new": "档案和项目文档里没有出现过；它是把 IRT 信息量变成选题流程的名字。",
+        "source": "E1"
+      }
+    ],
+    "misconceptions": [
+      "题量越少，测量就越不准。"
+    ],
+    "goals": [
+      "判断 CareerMatch 的 Holland 测评是否值得先做一次离线 CAT 模拟。"
+    ]
+  },
+  "zpd": {
+    "target_difficulty": 6,
+    "anchor_concepts": [
+      "概化理论",
+      "排序评估与 NDCG",
+      "选择偏倚与伯克森悖论"
+    ],
+    "frontier_concepts": [
+      "项目反应理论（IRT）三参数模型",
+      "计算机化自适应测验（CAT）"
+    ],
+    "bridge_concepts": [
+      "最近发展区（ZPD）",
+      "检索练习（testing effect）"
+    ],
+    "prerequisites": [
+      "概率与优势比",
+      "最大似然估计的直觉"
+    ],
+    "why_in_zpd": "用户已经理解概化理论中的方差分解与排序评估中的分级相关性；IRT 三参数模型只多需要一条题目特征曲线和 Fisher 信息量的直觉；CAT 把这两者变成选题规则。通过 Holland 测评案例、ZPD 类比和三个问题，可以在不推导似然函数的情况下理解并解释它。",
+    "too_far": [
+      "多维 IRT 的参数估计",
+      "贝叶斯 IRT 与 MCMC",
+      "DIF 的完整检验流程"
+    ],
+    "agent_gaps": [
+      "需要核对 Birnbaum 1968 的三参数模型原始表述",
+      "需要检索 CAT 在职业兴趣测评中的实证",
+      "需要确认 Bohrium 知识库为空，改用 paper/wiki/lkm"
+    ]
+  },
+  "concept_chain": [
+    {
+      "from": "case",
+      "to": "anchor",
+      "link": "CareerMatch 的 Holland 测评固定题量，题量少时精度下降；这与概化理论里‘测量精度来自题目样本与误差控制’是同一件事。",
+      "why_connected": "固定题量是测量设计问题，概化理论已经给过方差分解的视角。",
+      "where_it_breaks": "概化理论处理的是测量误差的方差来源，不直接给出‘下一题选哪道’的规则。"
+    },
+    {
+      "from": "anchor",
+      "to": "frontier",
+      "link": "IRT 把每道题画成一条题目特征曲线，用难度、区分度、猜测三个参数描述；这比概化理论更细，能算出每道题在当前能力估计上的信息量。",
+      "why_connected": "两者都在处理测量误差，但 IRT 把误差变成题目级的信息函数。",
+      "where_it_breaks": "IRT 的三参数模型假设单维、局部独立；Holland 六维未必满足。"
+    },
+    {
+      "from": "frontier",
+      "to": "bridge",
+      "link": "CAT 用 Fisher 信息量选题，相当于把最近发展区（ZPD）的‘跳一跳够得着’变成算法：总是在当前估计附近选信息量最大的题。",
+      "why_connected": "ZPD 说难度要落在最近发展区；CAT 说在能力估计附近信息量最大；两者都在避免太易或太难。",
+      "where_it_breaks": "ZPD 的‘难度’是学习者体验，CAT 的‘信息量’是统计量；信息量最大不等于学习者觉得最有意义。"
+    },
+    {
+      "from": "bridge",
+      "to": "application",
+      "link": "文章末尾的三个问题加 1/7/30 天复习，用检索练习（testing effect）把‘做过’变成‘记得住’；这对应 CAT 的‘测完之后还要复习’。",
+      "why_connected": "CAT 只负责测准，不负责记住；检索练习负责把测出的知识留下来。",
+      "where_it_breaks": "检索练习的收益依赖提取努力与间隔；CAT 的选题算法不包含学习动机与复习安排。"
+    }
+  ],
+  "article_plan": {
+    "sections": [
+      {
+        "heading": "从 Holland 测评的一道题说起",
+        "purpose": "用 CareerMatch 固定题量的真实冲突开头，不从定义开始。",
+        "key_claim": "固定题量下，题量与精度、排序质量之间的关系没有被单独测量。",
+        "sources": ["E2"]
+      },
+      {
+        "heading": "题量少，为什么不一定不准",
+        "purpose": "先呈现 naive view，再用概化理论与 IRT 顶住。",
+        "key_claim": "测量精度取决于题目信息量与误差控制，不只是题目数量。",
+        "sources": ["E1", "E2"]
+      },
+      {
+        "heading": "三条曲线，三个参数",
+        "purpose": "解释 3PL 的 a/b/c 与题目特征曲线，并说明 3PL 校准的样本量代价。",
+        "key_claim": "项目反应理论（IRT）三参数模型用区分度、难度、猜测描述每道题；3PL 校准需要大样本，Hulin 等 (1982) 的模拟给出 1,000 人、60 题的参考。",
+        "sources": ["E1", "E2", "E9"]
+      },
+      {
+        "heading": "CAT 怎么选题",
+        "purpose": "解释 Fisher 信息量与 CAT 选题、停止规则。",
+        "key_claim": "计算机化自适应测验（CAT）在能力估计附近选信息量最大的题，直到达到目标精度或题量上限。",
+        "sources": ["E1"]
+      },
+      {
+        "heading": "跨域：ZPD 与检索练习",
+        "purpose": "把 CAT 的难度调节与 ZPD、testing effect 串起来，并写断裂点。",
+        "key_claim": "ZPD 的最近发展区与 CAT 的信息量最大都在避免太易或太难；检索练习负责把测过的内容留下来。",
+        "sources": ["E4", "E5", "E6"]
+      },
+      {
+        "heading": "LLM 评测也在走同一条路",
+        "purpose": "把 IRT/CAT 与 ModelEvalLab 的评测连接起来，并说明 LLM 场景的断裂点。",
+        "key_claim": "2023 年以来的研究主张把心理测量学的题目参数与自适应选题用于 LLM 评测；2025 年的工作用 IRT 检查基准题目质量、用难度预测做自适应评测。",
+        "sources": ["E3", "E7", "E8"]
+      },
+      {
+        "heading": "对 CareerMatch、RouteLab、ModelEvalLab 和智能体意味着什么",
+        "purpose": "落到项目动作与智能体行为。",
+        "key_claim": "CareerMatch 可先做离线 CAT 模拟；RouteLab 的难度排线可借用当前估计附近信息量最大的思路；ModelEvalLab 可用 IRT 检查基准题目质量；智能体要记录自己的 agent_gaps 并用三问复习。",
+        "sources": ["E1", "E2", "E3"]
+      }
+    ],
+    "counter_questions": [
+      "如果 CAT 用更少的题达到同样精度，为什么学校考试不都改成 CAT？",
+      "如果信息量最大的题不等于最有学习价值的题，CAT 还适合职业兴趣测评吗？"
+    ],
+    "answered_questions": [
+      {
+        "question": "三参数模型里的 a、b、c 分别控制什么？",
+        "answer": "a 是区分度，控制曲线在 b 附近的陡峭程度；b 是难度，控制曲线拐点的位置；c 是猜测参数，控制低能力端的下限。三个参数一起决定题目在哪个能力水平上提供最多信息。",
+        "sources": ["E1", "E2"]
+      },
+      {
+        "question": "为什么 CAT 能比固定题量少做题？",
+        "answer": "固定题量对所有用户问同一批题，很多题落在用户当前能力估计的信息量低区；CAT 每做一题就更新能力估计，再选当前信息量最大的题，所以同样的目标精度可以用更少的题。Weiss (1985) 的综述报告 CAT 可把测验时间减少约 50%，同时测量更精确；这个数字来自一般 CAT 文献，不能直接当成 CareerMatch 的承诺。",
+        "sources": ["E1"]
+      },
+      {
+        "question": "ZPD 和 CAT 都在调难度，它们哪里不一样？",
+        "answer": "ZPD 调的是学习者当前能独立做什么、在帮助下能做什么之间的教学难度；CAT 调的是当前能力估计附近信息量最大的统计难度。前者关心理解与内化，后者关心测量精度。把两者放在一起时，信息量最大的题不一定是最有学习价值的题；文章里要保留这个断裂点。",
+        "sources": ["E4", "E5"]
+      }
+    ],
+    "three_tiers": {
+      "independent": [
+        "解释 a、b、c 三个参数各控制什么",
+        "说出 CAT 选题为什么要看 Fisher 信息量"
+      ],
+      "stretch": [
+        "用 CareerMatch 的 Holland 数据设计一个离线 CAT 模拟，并写出精度、题量与排序一致性三个指标",
+        "把 ZPD 的‘跳一跳够得着’翻译成一条可执行的文章难度规则"
+      ],
+      "not_yet": [
+        "三参数模型的似然函数推导",
+        "多维 IRT 与 DIF 检验",
+        "CAT 的题目暴露控制与在线校准"
+      ]
+    },
+    "project_implications": [
+      "CareerMatch：先用现有 Holland 作答做离线 CAT 模拟，比较固定题量与 CAT 的题量、六维分数相关和岗位排序一致性；在模拟通过前不改线上。",
+      "RouteLab：把‘当前估计附近信息量最大’借到排线或难度推荐，但先用项目已有的 48 组路线数据验证，不要把 CAT 的题量收益直接当成学习收益。",
+      "ModelEvalLab：把 IRT 当作检查基准题目质量的工具，先报告题目难度、区分度与局部独立检验，再决定是否用自适应评测；不要把平均分换成 IRT 分数而不报告两者。"
+    ],
+    "agent_implications": [
+      "智能体下次写认知拓展时，先跑 learning_ledger 去重，再记录 agent_gaps；如果知识库为空，明确写 bohrium.used=true 但 knowledge_bases=[]，不要把 wiki 搜索命中当成全文证据。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "E1",
+      "claim": "CAT 可以比常规测验减少约 50% 的测验时间，同时获得更精确的测量。",
+      "citation": "Weiss, D. J. (1985). Adaptive testing by computer. Journal of Consulting and Clinical Psychology, 53(6), 774–789.",
+      "identifier": "doi:10.1037/0022-006X.53.6.774",
+      "url": "https://doi.org/10.1037/0022-006X.53.6.774",
+      "locator": "Abstract",
+      "quote": "Results support theoretical predictions that adaptive tests can decrease testing time by about 50% while resulting in more precise measurements in comparison with conventional tests.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "journal_article",
+      "retrieved_at": "2026-12-24"
+    },
+    {
+      "id": "E2",
+      "claim": "Holland 六主题自我效能感量表可用 IRT 检验；各量表信度高，但在特质连续体不同水平的区分能力不同，这为自适应测评提供了依据。",
+      "citation": "Turner, B. M., Betz, N. E., Edwards, M. C., & Borgen, F. H. (2010). Psychometric examination of an inventory of self-efficacy for the Holland vocational themes using item response theory. Measurement and Evaluation in Counseling and Development, 43(3), 188–198.",
+      "identifier": "doi:10.1177/0748175610384810",
+      "url": "https://doi.org/10.1177/0748175610384810",
+      "locator": "Abstract",
+      "quote": "The psychometric properties of measures of self-efficacy for the six themes of Holland's theory were examined using item response theory. Item and scale quality were compared across levels of the trait continuum; all the scales were highly reliable but differentiated better at some levels of the continuum than others. Applications for adaptive testing methods in educational and career assessment are discussed.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "journal_article",
+      "retrieved_at": "2026-12-24"
+    },
+    {
+      "id": "E3",
+      "claim": "有研究主张 AI 评测应从静态基准转向自适应测验，用心理测量学估计题目参数与模型能力。",
+      "citation": "Zhuang, Y., Liu, Q., Pardos, Z. A., Kyllonen, P. C., Zu, J., Huang, Z., Wang, S., & Chen, E. (2023). Position: AI evaluation should learn from how we test humans. arXiv:2306.10512.",
+      "identifier": "arXiv:2306.10512",
+      "url": "https://arxiv.org/abs/2306.10512",
+      "locator": "Abstract",
+      "quote": "This position paper analyze the current possibilities, prospects, and reasons for adopting psychometrics in AI evaluation.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "preprint",
+      "retrieved_at": "2026-12-24"
+    },
+    {
+      "id": "E4",
+      "claim": "对个体最近发展区的评估能提供超出静态起点估计或标准能力测验的诊断信息。",
+      "citation": "Campione, J. C., Brown, A. L., Ferrara, R. A., & Bryant, N. R. (1984). The zone of proximal development: Implications for individual differences and learning. New Directions for Child and Adolescent Development, 1984(23), 77–91.",
+      "identifier": "doi:10.1002/cd.23219842308",
+      "url": "https://doi.org/10.1002/cd.23219842308",
+      "locator": "Abstract",
+      "quote": "Assessments of individual students' zones of proximal development within some domain provide diagnostic information about their subsequent performance within that domain beyond that provided by static estimates of starting level or by standard ability or achievement tests.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "journal_article",
+      "retrieved_at": "2026-12-24"
+    },
+    {
+      "id": "E5",
+      "claim": "维果茨基的《社会中的心智》提出社会文化理论，ZPD 是其中用于说明教学与发展关系的核心概念。",
+      "citation": "Vygotsky, L. S. (1978). Mind in Society: The Development of Higher Psychological Processes. Harvard University Press.",
+      "identifier": "isbn:9780674576292",
+      "url": "https://www.hup.harvard.edu/books/9780674576292",
+      "locator": "Publisher book page (metadata)",
+      "quote": "",
+      "access": "metadata",
+      "verified": false,
+      "source_type": "book",
+      "retrieved_at": "2026-12-24"
+    },
+    {
+      "id": "E6",
+      "claim": "提取练习（testing effect）：做记忆测验不仅评估已知，还能增强之后的保持。",
+      "citation": "Roediger, H. L., III, & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255.",
+      "identifier": "doi:10.1111/j.1467-9280.2006.01693.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+      "locator": "Abstract",
+      "quote": "Taking a memory test not only assesses what one knows, but also enhances later retention, a phenomenon known as the testing effect.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "journal_article",
+      "retrieved_at": "2026-12-24"
+    },
+    {
+      "id": "E7",
+      "claim": "2025 年的工作用 IRT 检查 LLM 基准的题目质量，指出排行榜不一致与头部模型可分性差的问题，并尝试构造更小的基准。",
+      "citation": "Zhou, H., Huang, H., Zhao, Z., Han, L., Wang, H., Chen, K., Yang, M., Bao, W., Dong, J., Xu, B., Zhu, C., Cao, H., & Zhao, T. (2025). Lost in benchmarks? Rethinking large language model benchmarking with item response theory. arXiv:2505.15055.",
+      "identifier": "arXiv:2505.15055",
+      "url": "https://arxiv.org/abs/2505.15055",
+      "locator": "Abstract",
+      "quote": "The evaluation of large language models (LLMs) via benchmarks is widespread, yet inconsistencies between different leaderboards and poor separability among top models raise concerns about their ability to accurately reflect authentic model capabilities.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "preprint",
+      "retrieved_at": "2026-12-24"
+    },
+    {
+      "id": "E8",
+      "claim": "用题目难度预测与自适应选题，在 22 个自然语言基准、172 个模型上报告更可靠、更高效的 LLM 评测。",
+      "citation": "Truong, S., Tu, Y., Liang, P., Li, B., & Koyejo, S. (2025). Reliable and efficient amortized model-based evaluation. arXiv:2503.13335.",
+      "identifier": "arXiv:2503.13335",
+      "url": "https://arxiv.org/abs/2503.13335",
+      "locator": "Abstract",
+      "quote": "Experiments on 22 common natural language benchmarks and 172 LMs show that this approach is more reliable and efficient compared to current common practice.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "preprint",
+      "retrieved_at": "2026-12-24"
+    },
+    {
+      "id": "E9",
+      "claim": "3PL 的题目特征曲线与参数估计在小样本下更不稳定；该模拟研究显示，3PL 需要约 1,000 名考生和 60 道题才能达到较高估计精度，2PL 在 500 人、30 题时对某些目的已足够。",
+      "citation": "Hulin, C. L., Lissak, R. I., & Drasgow, F. (1982). Recovery of two- and three-parameter logistic item characteristic curves: A Monte Carlo study. Applied Psychological Measurement, 6(3), 249–260.",
+      "identifier": "doi:10.1177/014662168200600301",
+      "url": "https://doi.org/10.1177/014662168200600301",
+      "locator": "Abstract",
+      "quote": "Estimates of ability and item parameters were less accurate in small sample sizes when item responses were generated by the three-parameter logistic model. Here samples of 1,000 examinees with tests of 60 items seem to be required for highly accurate estimation.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "journal_article",
+      "retrieved_at": "2026-12-24"
+    }
+  ],
+  "search_log": [
+    {
+      "query": "item response theory",
+      "tool": "bohr wiki search",
+      "date": "2026-12-24",
+      "result": "返回「项目反应理论」「项目差异功能 (DIF)」等条目；作为术语线索，未取到全文。"
+    },
+    {
+      "query": "How is item response theory used in adaptive testing and LLM evaluation?",
+      "tool": "bohr paper search",
+      "date": "2026-12-24",
+      "result": "返回中文 CAT 论文与相关文献；作为线索，未作为关键来源。"
+    },
+    {
+      "query": "item response theory Holland vocational themes adaptive testing",
+      "tool": "paper_search",
+      "date": "2026-12-24",
+      "result": "找到 Turner et al. (2010) 与 Weiss (1985)；核对摘要与 DOI。"
+    },
+    {
+      "query": "Vygotsky zone of proximal development; test-enhanced learning",
+      "tool": "paper_search",
+      "date": "2026-12-24",
+      "result": "找到 Campione et al. (1984)、Roediger & Karpicke (2006)；Vygotsky 书页用 web_search 核对 ISBN。"
+    },
+    {
+      "query": "item response theory adaptive testing",
+      "tool": "bohr lkm search",
+      "date": "2026-12-24",
+      "result": "返回 CAT 相关论文（含 Fully data-driven computerized adaptive testing 等），作为线索，未作为关键来源。"
+    },
+    {
+      "query": "item response theory large language models benchmark evaluation",
+      "tool": "paper_search",
+      "date": "2026-12-24",
+      "result": "找到 Zhou et al. (2025)、Truong et al. (2025) 等；核对摘要与 arXiv 链接。"
+    },
+    {
+      "query": "three-parameter logistic model item response theory review guessing discrimination difficulty",
+      "tool": "paper_search",
+      "date": "2026-12-24",
+      "result": "找到 Hulin et al. (1982) 的 2PL/3PL 题目特征曲线模拟研究；Crossref 核对 6(3), 249–260。"
+    }
+  ],
+  "bohrium": {
+    "used": true,
+    "knowledge_bases": [],
+    "tools": ["bohr wiki search", "bohr paper search", "bohr lkm search"],
+    "reason": "当前 Bohrium 知识库为空；用 wiki/paper/lkm 做术语与文献线索，经典文献用 paper_search 与 Crossref 核对。"
+  },
+  "adaptation": {
+    "review_schedule": [
+      {
+        "after_days": 1,
+        "prompt": "不看文章，用一句话解释 a、b、c 三个参数各控制什么，并举一个 Holland 题目的例子。"
+      },
+      {
+        "after_days": 7,
+        "prompt": "如果 CAT 选出的题信息量最大但用户觉得‘这题没意思’，你会怎么改选题规则？"
+      },
+      {
+        "after_days": 30,
+        "prompt": "用 CareerMatch 的真实数据设计一次离线 CAT 模拟，写出你会比较的三个指标。"
+      }
+    ],
+    "difficulty_rule": "3 题全对且自评至少 4：下一篇讲多维 IRT 的直觉（只讲为什么需要多维，不推导）；2 题对或自评 3：同难度，补一个 Holland 题目反例；不超过 1 题对或自评不超过 2：回到题目特征曲线重讲，先不碰 CAT。",
+    "next_candidates": [
+      "局部依赖检验（承接 IRT 的局部独立假设）",
+      "DIF（项目差异功能）与测评公平性",
+      "LLM 基准的自适应评测（承接 Zhou 2025 与 Truong 2025）"
+    ],
+    "next_review_date": "2026-12-25"
+  },
+  "limitations": [
+    "只读到 E1、E2、E3、E4、E6、E7、E8、E9 的摘要，没有读全文；三参数模型的公式推导、Birnbaum (1968) 的原始表述与 CAT 的样本量要求未核对。",
+    "ZPD 与 CAT 的类比有断裂点：信息量最大不等于学习价值最大；文章只把这个断裂点写出来，没有做学习效果实验。",
+    "LLM 评测的 IRT 工作多为 2025 年预印本；LLM 作答随机性、题目泄漏与局部独立假设未在本文核对，不能把人的 IRT 结论直接套到 LLM。",
+    "Bohrium 当前没有知识库；bohr wiki 搜索命中「项目反应理论」条目，但取全文失败，因此只作为线索。"
+  ],
+  "archive": {
+    "markdown_path": "assets/examples/irt-adaptive-testing/article.md",
+    "html_path": "",
+    "index_path": "docs/每日认知拓展/index.md",
+    "renderer": ""
+  }
+}

@@ -1,0 +1,24 @@
+# Python bytecode & caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Runtime state, build & local scratch
+.polymath/
+dist/
+output/
+_scratch/
+.sync-manifest.json
+
+# Local backups, private evaluation runs & platform drafts (never push to GitHub)
+backups/
+co-creation/
+evals/
+
+# Environment & OS artifacts
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

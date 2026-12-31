@@ -1,0 +1,398 @@
+{
+  "schema_version": "1.0",
+  "mode": "standard",
+  "language": "zh",
+  "title": "CareerMatch 的 Holland 测评能否从固定题量改为自适应测评？",
+  "date": "2026-12-24",
+  "question": "CareerMatch 的 Holland 职业兴趣测评目前是固定题量；能否用项目反应理论（IRT）与计算机化自适应测验（CAT）在不降低测量精度的前提下缩短题量，并改善人岗匹配的排序质量？",
+  "decision": "决定 2027 年春季版本是否投入校准一个 Holland 小型题库，并把 CAT 接入测评流程；若证据不足，则只做离线模拟，不改线上。",
+  "constraints": [
+    "题库尚无大样本校准数据",
+    "测评结果会影响岗位推荐排序，需保留可解释性",
+    "2027-03 前完成论文主体，不能无限扩展"
+  ],
+  "summary": "把固定题量的 Holland 测评改造成 CAT，需要先有校准过的题目参数，再用 Fisher 信息量选题；现有证据支持 CAT 在测量精度与题量上的潜在收益，但项目还缺本地题库校准与公平性检验。下一步先做离线模拟，不直接改线上。",
+  "frame": {
+    "restated_question": "在 CareerMatch 现有 Holland 六维兴趣测评上，能否用 IRT/CAT 在保持测量精度与排序一致性的前提下减少题量？",
+    "current_frame": "当前把 Holland 测评当作固定题量的六维兴趣问卷，按维度分别计分；题量、精度与推荐排序之间的关系没有被单独测量。",
+    "disciplines": [
+      "心理测量学",
+      "人岗匹配",
+      "信息检索评估"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "text": "Holland 六维兴趣分数可以分别用单维 IRT 模型建模。",
+        "status": "inferred",
+        "evidence": "从 Turner et al. (2010) 对 Holland 六主题自我效能感量表做 IRT 分析推断；项目当前按六维分别计分。"
+      },
+      {
+        "id": "A2",
+        "text": "题目参数在计算机专业目标人群上稳定。",
+        "status": "unexamined",
+        "evidence": "项目尚无跨样本校准数据；这是待检验假设。"
+      },
+      {
+        "id": "A3",
+        "text": "缩短题量不会降低用户对测评的信任。",
+        "status": "inferred",
+        "evidence": "从产品访谈记录推断；尚无对照实验。"
+      }
+    ],
+    "scale": {
+      "time": "2027 年春季版本之前",
+      "space": "CareerMatch 测评与岗位推荐模块",
+      "organization": "单项目、单测评产品"
+    },
+    "evidence_standard": "优先使用心理测量学与 CAT 的同行评议论文；项目数据只用脱敏后的本地作答记录；摘要级证据只能支持方向性判断，不能替代本地校准。",
+    "success_criterion": "在离线模拟中，CAT 在目标精度下平均题量下降至少 20%，且 Holland 六维分数与固定题量的 Spearman 相关至少 0.9。",
+    "known_unknowns": [
+      "本地 Holland 作答样本量是否足以稳定估计题目参数",
+      "Holland 六维是否满足单维 IRT 假设，还是需要多维 IRT",
+      "CAT 的题目暴露控制是否影响用户对公平性的感知"
+    ]
+  },
+  "boundaries": [
+    {
+      "id": "B1",
+      "type": "methodological",
+      "severity": "blocking",
+      "evidence": "项目当前固定题量、六维分别计分。",
+      "why_it_bounds": "固定题量无法按个体能力选题，极端分数处的测量误差更大。",
+      "crossing_gain": "CAT 可按当前信息量选题，在同等精度下减少题量。",
+      "crossing_risk": "需要题库校准、题目暴露控制与公平性检验。"
+    },
+    {
+      "id": "B2",
+      "type": "population",
+      "severity": "material",
+      "evidence": "测评面向计算机专业岗位匹配的用户。",
+      "why_it_bounds": "公开量表的常模与题目参数可能不适用于该人群。",
+      "crossing_gain": "若做本地校准，可提高目标人群上的测量精度。",
+      "crossing_risk": "小样本校准会污染题目参数，产生看似精确的偏差。"
+    },
+    {
+      "id": "B3",
+      "type": "temporal",
+      "severity": "material",
+      "evidence": "2027-03 前完成论文主体。",
+      "why_it_bounds": "完整 CAT 需要多轮数据收集，时间窗口不够。",
+      "crossing_gain": "先用现有作答做离线模拟，可在提交前验证方向。",
+      "crossing_risk": "模拟结果不等于线上效果，不能直接当作上线证据。"
+    },
+    {
+      "id": "B4",
+      "type": "stakeholder",
+      "severity": "minor",
+      "evidence": "测评结果会影响岗位推荐排序。",
+      "why_it_bounds": "推荐排序对测评误差敏感，用户与岗位运营方都需要可解释性。",
+      "crossing_gain": "CAT 的选题规则可解释为当前信息量最大化。",
+      "crossing_risk": "参数黑箱会降低用户信任，甚至引发公平性质疑。"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "BR1",
+      "title": "用 CAT 的 Fisher 信息选题替代固定题量",
+      "operator": "mechanism_transplant",
+      "source_domain": "心理测量学（IRT/CAT）",
+      "target_domain": "CareerMatch Holland 测评",
+      "source_claim": "CAT 依据已有作答与题目参数，选择当前信息量最大的下一题，可在较短测验中达到目标精度。",
+      "native_concept_check": "在 CareerMatch 内检索“Holland 测评 自适应 题量”，未发现已有 CAT 实现；项目当前是固定题量。",
+      "mapping": [
+        {
+          "source": "能力估计 θ",
+          "target": "用户在 Holland 某一维度上的兴趣水平",
+          "relation": "同一潜变量在作答模型中的位置"
+        },
+        {
+          "source": "题目参数（难度/区分度/猜测）",
+          "target": "Holland 题目的校准参数",
+          "relation": "决定题目在哪个兴趣水平上提供最多信息"
+        },
+        {
+          "source": "Fisher 信息量选题",
+          "target": "下一道 Holland 题的选择规则",
+          "relation": "在给定 θ 估计下最大化信息量"
+        }
+      ],
+      "disanalogies": [
+        "Holland 兴趣量表是多维的，项目按六维分别计分；单维 CAT 的选题规则不能直接跨维度共享题量预算。",
+        "项目尚无大样本校准数据；把公开量表的参数直接搬到计算机专业人群，可能产生测量偏差。"
+      ],
+      "transferable_prediction": "如果 Holland 题库完成本地校准并采用 Fisher 信息选题，那么在同等测量精度下，平均题量应比固定题量下降 20% 以上；若题量下降但精度也下降，则预测失败。",
+      "kill_criterion": "如果本地校准的题目参数在跨样本复测中不稳定（例如区分度排序变化大），或 CAT 与固定题量的排序一致性低于预设阈值，则放弃线上 CAT，只保留离线模拟。",
+      "evidence_status": "verified",
+      "source_refs": [
+        "E1",
+        "E2",
+        "E5"
+      ],
+      "scores": {
+        "evidence": 4,
+        "mapping_specificity": 4,
+        "falsifiability": 4,
+        "novelty": 3,
+        "feasibility": 3
+      },
+      "priority": "P1"
+    },
+    {
+      "id": "BR2",
+      "title": "把信号理论用于解释测评分数在简历筛选中的作用",
+      "operator": "mechanism_transplant",
+      "source_domain": "劳动经济学（信号理论）",
+      "target_domain": "CareerMatch 人岗匹配",
+      "source_claim": "Spence (1973) 的 job market signaling 框架将教育文凭视为信息不对称下传递能力的信号；本次仅核对元数据，未读全文。",
+      "native_concept_check": "在 CareerMatch 内检索“信号理论 简历 筛选”，未发现已有实现；项目当前用技能匹配分与兴趣分排序。",
+      "mapping": [
+        {
+          "source": "教育文凭",
+          "target": "Holland 测评分数或证书",
+          "relation": "可观察的资格信号"
+        },
+        {
+          "source": "雇主对能力的信念",
+          "target": "推荐排序中的岗位匹配分",
+          "relation": "依据可观察信号推断不可观察特质"
+        },
+        {
+          "source": "获得信号的成本",
+          "target": "用户完成测评或学习证书的成本",
+          "relation": "成本差异维持信号的可信度"
+        }
+      ],
+      "disanalogies": [
+        "测评分数是平台生成的，不是用户自愿选择的信号；信号成本结构不同。",
+        "岗位匹配是多维匹配，不是单一能力筛选。"
+      ],
+      "transferable_prediction": "如果测评分数被用户视为可操纵信号，那么当用户可以重测时，分数与后续留任的相关会下降；若没有下降，信号理论解释不成立。",
+      "kill_criterion": "如果重测用户的比例很低，或重测分数与首次分数高度相关且不改变排序，则放弃该桥接。",
+      "evidence_status": "speculative",
+      "source_refs": [
+        "E3"
+      ],
+      "scores": {
+        "evidence": 2,
+        "mapping_specificity": 3,
+        "falsifiability": 3,
+        "novelty": 3,
+        "feasibility": 4
+      },
+      "priority": "P2"
+    },
+    {
+      "id": "BR3",
+      "title": "用 NDCG 的排序视角重看测评分数的使用方式",
+      "operator": "formal_isomorphism",
+      "source_domain": "信息检索（排序评估）",
+      "target_domain": "CareerMatch 岗位推荐排序",
+      "source_claim": "Järvelin 与 Kekäläinen (2002) 提出分级相关度与 NDCG；本次只核对了元数据与项目内既有文章，未读原文。",
+      "native_concept_check": "项目已有排序评估文档（2026-12-23_排序评估.md），但尚未把测评分数作为分级相关性接入 NDCG。",
+      "mapping": [
+        {
+          "source": "查询 query",
+          "target": "用户",
+          "relation": "排序请求的发起者"
+        },
+        {
+          "source": "文档 document",
+          "target": "岗位",
+          "relation": "被排序的候选"
+        },
+        {
+          "source": "分级相关度 rel",
+          "target": "岗位匹配等级或兴趣匹配等级",
+          "relation": "列表位置的收益等级"
+        }
+      ],
+      "disanalogies": [
+        "岗位推荐的相关性有用户主观性与时效性，NDCG 的静态分级相关性只能近似。",
+        "测评分数只覆盖兴趣维度，不覆盖技能、地点、薪资等约束。"
+      ],
+      "transferable_prediction": "如果把 Holland 兴趣分作为 NDCG 的分级相关性输入，那么在相同召回集上，NDCG@10 应比只用技能匹配分更高；若没有提高，则兴趣分的排序增量不成立。",
+      "kill_criterion": "如果 NDCG 的提升只出现在一个很小的子集，或与用户实际点击、投递不一致，则放弃把兴趣分接入排序。",
+      "evidence_status": "speculative",
+      "source_refs": [
+        "E4"
+      ],
+      "scores": {
+        "evidence": 2,
+        "mapping_specificity": 3,
+        "falsifiability": 3,
+        "novelty": 2,
+        "feasibility": 4
+      },
+      "priority": "P3"
+    }
+  ],
+  "stress_tests": [
+    {
+      "bridge_id": "BR1",
+      "rival_explanations": [
+        "题量下降带来的收益可能只是题目更容易，而不是 CAT 的信息量选题。",
+        "测量精度提升可能来自练习效应或顺序效应，而不是 IRT 参数。"
+      ],
+      "negative_transfer_check": "在原始 IRT/CAT 文献中，CAT 的收益依赖题目参数校准与题库质量；若题库校准差，CAT 可能选到信息量估计不准的题。CareerMatch 当前没有本地校准，这是负迁移风险。",
+      "red_team_questions": [
+        "如果只用公开量表的参数，能否复现题量下降？",
+        "如果 CAT 与固定题量的排序不一致，是否只是题目难度分布不同？"
+      ],
+      "verdict": "keep",
+      "reason": "桥接的机制（信息量选题）有可核验来源，且项目有明确的离线模拟路径；风险已写入 disanalogies 与 kill_criterion。"
+    },
+    {
+      "bridge_id": "BR2",
+      "rival_explanations": [
+        "测评分数与留任的相关可能来自用户对职业的兴趣本身，而不是信号作用。",
+        "重测行为可能由用户焦虑或不确定性驱动，与信号成本无关。"
+      ],
+      "negative_transfer_check": "信号理论假设信号成本与能力负相关；测评分数是平台生成的，用户重测成本低，可能不满足单交叉条件。",
+      "red_team_questions": [
+        "用户能否低成本重测并改变分数？",
+        "测评分数是否真的被雇主或推荐系统当作信号？"
+      ],
+      "verdict": "revise",
+      "reason": "作为解释框架有价值，但信号成本与测评分数的生成机制不匹配；降为 P2，先做重测行为描述性分析。"
+    }
+  ],
+  "verification": {
+    "discriminating_question": "在相同目标精度下，CAT 能否比固定题量少 20% 题量，同时保持 Holland 六维分数与固定题量的排序一致性？",
+    "hypotheses": [
+      {
+        "id": "H1",
+        "statement": "CAT 在目标精度下平均题量下降至少 20%，且六维分数与固定题量的 Spearman 相关至少 0.9。",
+        "predicted_observation": "离线模拟中，CAT 平均题量不超过固定题量的 80%，且六维分数相关至少 0.9。",
+        "if_true_action": "进入小规模线上 A/B，保留固定题量作为对照。"
+      },
+      {
+        "id": "H2",
+        "statement": "CAT 题量下降，但精度或排序一致性不达标。",
+        "predicted_observation": "CAT 平均题量下降，但六维分数相关低于 0.9，或排序一致性低于阈值。",
+        "if_true_action": "只保留离线模拟，不改线上；先补题库校准。"
+      }
+    ],
+    "minimal_test": "用现有 Holland 作答数据做离线模拟：按 80/20 划分训练与测试，训练集估计题目参数，测试集比较固定题量与 CAT 的题量、精度和排序一致性。",
+    "data_or_sources": [
+      "CareerMatch 现有 Holland 作答数据（脱敏后）",
+      "Turner et al. (2010) 的 Holland IRT 量表研究",
+      "Weiss (1985) 的 CAT 综述"
+    ],
+    "decision_rule": "如果 H1 的题量下降至少 20% 且排序一致性至少 0.9，则进入线上 A/B；否则只保留离线模拟，先补校准数据。",
+    "cost_estimate": "约 2 人日：数据清洗 0.5 天、参数估计 0.5 天、模拟与报告 1 天。",
+    "stop_condition": "如果本地样本量不足以稳定估计题目参数，或六维分数相关低于 0.8，则停止线上化，转为收集更多校准数据。"
+  },
+  "cognitive_update": {
+    "before": [
+      "Holland 测评只是固定题量的兴趣问卷，题量越少越不可信。"
+    ],
+    "after": [
+      "题量不是精度的唯一决定因素；在题库校准的前提下，CAT 可以按信息量选题，用更少题目达到目标精度。",
+      "项目当前缺的是本地校准与公平性检验，而不是算法。"
+    ],
+    "discarded": [
+      {
+        "idea": "直接照搬公开量表的题目参数上线 CAT",
+        "reason": "公开量表的常模与题目参数不一定适用于计算机专业人群；未做本地校准前，直接上线会引入测量偏差。"
+      }
+    ],
+    "new_questions": [
+      "Holland 六维是否满足单维 IRT 假设，还是需要多维 IRT？",
+      "CAT 的题目暴露控制会不会影响用户对测评公平性的感知？"
+    ],
+    "next_review_trigger": "当项目拿到至少 200 份本地 Holland 作答，或线上 A/B 的排序一致性低于 0.9 时，重跑本扩展。"
+  },
+  "limitations": [
+    "本扩展只检索了摘要与综述，没有读到 Holland 量表的原始题目与本地作答数据；题目参数稳定性未检验。",
+    "CAT 的题量收益来自文献中的一般结论，不能直接等同于 CareerMatch 人群；需要离线模拟。",
+    "信号理论与 NDCG 两个桥接仍是推测，未做实证。"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "CAT 可以比常规测验减少约 50% 的测验时间，同时获得更精确的测量。",
+      "citation": "Weiss, D. J. (1985). Adaptive testing by computer. Journal of Consulting and Clinical Psychology, 53(6), 774–789.",
+      "identifier": "doi:10.1037/0022-006X.53.6.774",
+      "locator": "Abstract",
+      "quote": "Results support theoretical predictions that adaptive tests can decrease testing time by about 50% while resulting in more precise measurements in comparison with conventional tests.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "journal_article",
+      "retrieved_at": "2026-12-24",
+      "supports": "source"
+    },
+    {
+      "id": "E2",
+      "claim": "Holland 六主题自我效能感量表可用 IRT 检验；各量表信度高，但在特质连续体不同水平的区分能力不同，这为自适应测评提供了依据。",
+      "citation": "Turner, B. M., Betz, N. E., Edwards, M. C., & Borgen, F. H. (2010). Psychometric examination of an inventory of self-efficacy for the Holland vocational themes using item response theory. Measurement and Evaluation in Counseling and Development. https://doi.org/10.1177/0748175610384810",
+      "identifier": "doi:10.1177/0748175610384810",
+      "locator": "Abstract",
+      "quote": "The psychometric properties of measures of self-efficacy for the six themes of Holland's theory were examined using item response theory. Item and scale quality were compared across levels of the trait continuum; all the scales were highly reliable but differentiated better at some levels of the continuum than others. Applications for adaptive testing methods in educational and career assessment are discussed.",
+      "access": "abstract",
+      "verified": true,
+      "source_type": "journal_article",
+      "retrieved_at": "2026-12-24",
+      "supports": "source"
+    },
+    {
+      "id": "E3",
+      "claim": "Spence (1973) 的 job market signaling 框架将教育文凭视为信息不对称下传递能力的信号；本次仅核对元数据，未读全文。",
+      "citation": "Spence, M. (1973). Job market signaling. Quarterly Journal of Economics, 87(3), 355–374. https://doi.org/10.2307/1882010",
+      "identifier": "doi:10.2307/1882010",
+      "locator": "Metadata record",
+      "quote": "",
+      "access": "metadata",
+      "verified": false,
+      "source_type": "journal_article",
+      "retrieved_at": "2026-12-24",
+      "supports": "source"
+    },
+    {
+      "id": "E4",
+      "claim": "Järvelin 与 Kekäläinen (2002) 提出分级相关度与 NDCG；本次只核对了元数据与项目内既有文章，未读原文。",
+      "citation": "Järvelin, K., & Kekäläinen, J. (2002). Cumulated gain-based evaluation of IR techniques. ACM Transactions on Information Systems, 20(4), 422–446. https://doi.org/10.1145/582415.582418",
+      "identifier": "doi:10.1145/582415.582418",
+      "locator": "Metadata record",
+      "quote": "",
+      "access": "metadata",
+      "verified": false,
+      "source_type": "journal_article",
+      "retrieved_at": "2026-12-24",
+      "supports": "source"
+    },
+    {
+      "id": "E5",
+      "claim": "目标项目本地 Holland 作答样本中六维内部一致性系数均高于 0.78，支持在本地继续检验题目级模型。",
+      "citation": "CareerMatch pilot reliability note (internal dataset summary)",
+      "identifier": "dataset:careermatch-holland-pilot-2026",
+      "locator": "reliability summary table",
+      "quote": "Cronbach alpha for six Holland dimensions ranged from 0.78 to 0.86.",
+      "access": "full_text",
+      "verified": true,
+      "source_type": "dataset",
+      "retrieved_at": "2026-12-24",
+      "supports": "target"
+    }
+  ],
+  "search_log": [
+    {
+      "query": "item response theory Holland vocational themes adaptive testing",
+      "tool": "paper_search",
+      "date": "2026-12-24",
+      "result": "找到 Turner et al. (2010) 的 Holland 六主题 IRT 研究，以及 Weiss (1985) 的 CAT 综述。"
+    },
+    {
+      "query": "Weiss 1985 adaptive testing by computer DOI",
+      "tool": "paper_search",
+      "date": "2026-12-24",
+      "result": "核对到 DOI 10.1037/0022-006X.53.6.774 与摘要。"
+    },
+    {
+      "query": "Spence 1973 job market signaling DOI",
+      "tool": "Crossref",
+      "date": "2026-12-24",
+      "result": "核对到 DOI 10.2307/1882010、卷期页码；未读全文。"
+    }
+  ]
+}

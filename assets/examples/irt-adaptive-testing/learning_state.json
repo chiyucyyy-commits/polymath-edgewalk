@@ -1,0 +1,599 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24",
+  "roots": [
+    {
+      "path": "docs\\每日认知拓展",
+      "label": "每日认知拓展",
+      "index": "docs\\每日认知拓展\\index.md",
+      "kind": "markdown_archive",
+      "articles": 5,
+      "next_candidates": 0
+    },
+    {
+      "path": "..\\ModelEvalLab\\docs\\每日认知拓展",
+      "label": "每日认知拓展",
+      "index": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "kind": "markdown_archive",
+      "articles": 11,
+      "next_candidates": 5
+    },
+    {
+      "path": "..\\DailyStudy\\认知拓展日课",
+      "label": "认知拓展日课",
+      "index": "..\\DailyStudy\\认知拓展日课\\ledger.md",
+      "kind": "markdown_archive",
+      "articles": 0,
+      "next_candidates": 0
+    }
+  ],
+  "articles": [
+    {
+      "source": "docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-21",
+      "project": "每日认知拓展",
+      "title": "分数算得准，可它量的是「什么」",
+      "concepts_raw": "信度 vs 效度；内容/效标/构念效度；Cronbach & Meehl 1955；三角互证；Messick 1995",
+      "concepts": [
+        "信度 vs 效度",
+        "内容/效标/构念效度",
+        "Cronbach & Meehl 1955",
+        "三角互证",
+        "Messick 1995"
+      ],
+      "terms": [
+        "Cronbach",
+        "Meehl",
+        "Messick",
+        "vs"
+      ],
+      "level": "1",
+      "extension": [
+        "潜在类别分析",
+        "复本信度与概化理论",
+        "三角互证四来源的独立性"
+      ],
+      "source_file": ""
+    },
+    {
+      "source": "docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-22",
+      "project": "每日认知拓展",
+      "title": "三个不完美的裁判",
+      "concepts_raw": "潜在类别分析（LCA）；2×2×2 数格子与可识别性（3 判据恰好识别，4 判据才能检验）；条件独立/局部依赖；Dawid-Skene 1979；Hui & Walter 1980；C02 锚点聚类",
+      "concepts": [
+        "潜在类别分析（LCA）",
+        "2×2×2 数格子与可识别性（3 判据恰好识别，4 判据才能检验）",
+        "条件独立/局部依赖",
+        "Dawid-Skene 1979",
+        "Hui & Walter 1980",
+        "C02 锚点聚类"
+      ],
+      "terms": [
+        "C02",
+        "Dawid-Skene",
+        "Hui",
+        "LCA",
+        "Walter"
+      ],
+      "level": "2",
+      "extension": [
+        "概化理论与复本信度",
+        "局部依赖检验",
+        "IRT 三参数模型"
+      ],
+      "source_file": ""
+    },
+    {
+      "source": "docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23",
+      "project": "每日认知拓展",
+      "title": "误差的分账",
+      "concepts_raw": "概化理论（G 理论，Cronbach 等 1972）；面与方差分量；相对误差 σ²_δ vs 绝对误差 σ²_Δ；Eρ² 与 Φ；D-study 与 Spearman-Brown 特例；容许观测全域；视频 QA 七项检查与 64 分阈值",
+      "concepts": [
+        "概化理论（G 理论，Cronbach 等 1972）",
+        "面与方差分量",
+        "相对误差 σ²_δ vs 绝对误差 σ²_Δ",
+        "Eρ² 与 Φ",
+        "D-study 与 Spearman-Brown 特例",
+        "容许观测全域",
+        "视频 QA 七项检查与 64 分阈值"
+      ],
+      "terms": [
+        "Cronbach",
+        "D-study",
+        "QA",
+        "Spearman-Brown",
+        "vs"
+      ],
+      "level": "3",
+      "extension": [
+        "局部依赖检验",
+        "IRT 三参数模型",
+        "选择偏倚与伯克森悖论"
+      ],
+      "source_file": ""
+    },
+    {
+      "source": "docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23（试跑）",
+      "project": "每日认知拓展",
+      "title": "被筛掉的那一半",
+      "concepts_raw": "选择偏倚；伯克森悖论（Berkson 1946）；对撞变量/条件化；采集源 176→27、看板 ≥60 截断、128 条分歧对三只筛子；Heckman 1979；Zadrozny 2004；Torralba & Efros 2011；三个问答 + 8 条参考链接",
+      "concepts": [
+        "选择偏倚",
+        "伯克森悖论（Berkson 1946）",
+        "对撞变量/条件化",
+        "采集源 176→27、看板 ≥60 截断、128 条分歧对三只筛子",
+        "Heckman 1979",
+        "Zadrozny 2004",
+        "Torralba & Efros 2011",
+        "三个问答 + 8 条参考链接"
+      ],
+      "terms": [
+        "Berkson",
+        "Efros",
+        "Heckman",
+        "Torralba",
+        "Zadrozny"
+      ],
+      "level": "4",
+      "extension": [
+        "局部依赖检验",
+        "IRT 三参数模型",
+        "排序学习与 NDCG"
+      ],
+      "source_file": ""
+    },
+    {
+      "source": "docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23（联合篇）",
+      "project": "每日认知拓展",
+      "title": "名次的价格",
+      "concepts_raw": "排序评估与 NDCG（Järvelin & Kekäläinen 2002）；DCG/IDCG 与 log2 位置折扣；线性增益 rel vs 指数增益 2^rel−1；档 B2 的 AUC 与 NDCG@10 名次漂移（ρ=0.9011；wide_deep AUC 0.6933 第 1、NDCG@10 0.843 第 4；tapjfnn 0.863 第 1；随机基线 0.796、norm_pos 0.233）；Thurstone 1927 / Bradley–Terry 1952 等级测量；Craswell 2008 点击位置偏差；Wang 2016 选择偏倚 LTR；Liu 2009 三分类；Burges 2010 LambdaRank",
+      "concepts": [
+        "排序评估与 NDCG（Järvelin & Kekäläinen 2002）",
+        "DCG/IDCG 与 log2 位置折扣",
+        "线性增益 rel vs 指数增益 2^rel−1",
+        "档 B2 的 AUC 与 NDCG@10 名次漂移（ρ=0.9011",
+        "wide_deep AUC 0.6933 第 1、NDCG@10 0.843 第 4",
+        "tapjfnn 0.863 第 1",
+        "随机基线 0.796、norm_pos 0.233）",
+        "Thurstone 1927 / Bradley–Terry 1952 等级测量",
+        "Craswell 2008 点击位置偏差",
+        "Wang 2016 选择偏倚 LTR",
+        "Liu 2009 三分类",
+        "Burges 2010 LambdaRank"
+      ],
+      "terms": [
+        "AUC",
+        "B2",
+        "Bradley",
+        "Burges",
+        "Craswell",
+        "DCG",
+        "IDCG",
+        "LTR",
+        "LambdaRank",
+        "Liu",
+        "NDCG",
+        "Terry",
+        "Thurstone",
+        "Wang",
+        "log2",
+        "rel",
+        "tapjfnn",
+        "vs"
+      ],
+      "level": "ΔNDCG",
+      "extension": [
+        "Liu 2024 Lost in the Middle 位置效应",
+        "RRF k=60",
+        "RouteLab 48 组变体比较",
+        "三个问答 + 8 条参考"
+      ],
+      "source_file": ""
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-21",
+      "project": "主工程",
+      "title": "分数算得准，可它量的是「什么」",
+      "concepts_raw": "信度 vs 效度；内容/效标/构念效度；Cronbach & Meehl 1955；Messick 1995",
+      "concepts": [
+        "信度 vs 效度",
+        "内容/效标/构念效度",
+        "Cronbach & Meehl 1955",
+        "Messick 1995"
+      ],
+      "terms": [
+        "Cronbach",
+        "Meehl",
+        "Messick",
+        "vs"
+      ],
+      "level": "第 1 档",
+      "extension": [
+        "潜在类别分析",
+        "复本信度与概化理论",
+        "三角互证四来源的独立性"
+      ],
+      "source_file": "（项目内归档，只读）"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-21",
+      "project": "场景工程",
+      "title": "验证这一半——生成与验证的难度不对称",
+      "concepts_raw": "生成/验证难度不对称；P vs NP 的判别证书直觉；验证成本决定架构分工",
+      "concepts": [
+        "生成/验证难度不对称",
+        "P vs NP 的判别证书直觉",
+        "验证成本决定架构分工"
+      ],
+      "terms": [
+        "NP",
+        "vs"
+      ],
+      "level": "第 1 篇",
+      "extension": [
+        "验证器与测试层",
+        "转向统计/系统/认知科学"
+      ],
+      "source_file": "（项目内归档，只读） 第 1 篇"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-22",
+      "project": "主工程",
+      "title": "三个不完美的裁判",
+      "concepts_raw": "潜在类别分析（LCA）；条件独立/局部依赖；Dawid-Skene 1979；Hui & Walter 1980",
+      "concepts": [
+        "潜在类别分析（LCA）",
+        "条件独立/局部依赖",
+        "Dawid-Skene 1979",
+        "Hui & Walter 1980"
+      ],
+      "terms": [
+        "Dawid-Skene",
+        "Hui",
+        "LCA",
+        "Walter"
+      ],
+      "level": "第 2 档",
+      "extension": [
+        "概化理论与复本信度",
+        "局部依赖检验",
+        "IRT 三参数模型"
+      ],
+      "source_file": "（项目内归档，只读）"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-22",
+      "project": "场景工程",
+      "title": "总体赢了，每一组都输了——辛普森悖论",
+      "concepts_raw": "辛普森悖论；混杂变量；看百分数先看分母",
+      "concepts": [
+        "辛普森悖论",
+        "混杂变量",
+        "看百分数先看分母"
+      ],
+      "terms": [],
+      "level": "第 2 篇",
+      "extension": [
+        "古德哈特定律/坎贝尔定律",
+        "验证—度量—激励一线"
+      ],
+      "source_file": "（项目内归档，只读） 第 2 篇"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23",
+      "project": "主工程",
+      "title": "误差的分账",
+      "concepts_raw": "概化理论（G 理论）；面与方差分量；相对误差 σ²_δ vs 绝对误差 σ²_Δ；Eρ² 与 Φ；D-study",
+      "concepts": [
+        "概化理论（G 理论）",
+        "面与方差分量",
+        "相对误差 σ²_δ vs 绝对误差 σ²_Δ",
+        "Eρ² 与 Φ",
+        "D-study"
+      ],
+      "terms": [
+        "D-study",
+        "vs"
+      ],
+      "level": "第 3 档",
+      "extension": [
+        "局部依赖检验",
+        "IRT 三参数模型",
+        "选择偏倚与伯克森悖论"
+      ],
+      "source_file": "（项目内归档，只读）"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23",
+      "project": "场景工程",
+      "title": "一旦数字变成目标：古德哈特定律",
+      "concepts_raw": "古德哈特定律（Goodhart 1975；Strathern 1997）；坎贝尔定律（Campbell 1979）；reward hacking / specification gaming",
+      "concepts": [
+        "古德哈特定律（Goodhart 1975",
+        "Strathern 1997）",
+        "坎贝尔定律（Campbell 1979）",
+        "reward hacking / specification gaming"
+      ],
+      "terms": [
+        "Campbell",
+        "Goodhart",
+        "Strathern",
+        "gaming",
+        "hacking",
+        "reward",
+        "specification"
+      ],
+      "level": "第 3 篇",
+      "extension": [
+        "布雷斯悖论",
+        "公地悲剧/机制设计",
+        "信息论冗余与纠错"
+      ],
+      "source_file": "（项目内归档，只读） 第 3 篇"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23",
+      "project": "本站",
+      "title": "只有多样性才能对付多样性",
+      "concepts_raw": "必要多样性定律（Ashby 1956/1958）；V_o ≥ V_d − V_r；Conant–Ashby 良好调节器定理",
+      "concepts": [
+        "必要多样性定律（Ashby 1956/1958）",
+        "V_o ≥ V_d − V_r",
+        "Conant–Ashby 良好调节器定理"
+      ],
+      "terms": [
+        "Ashby",
+        "Conant"
+      ],
+      "level": "第 1 档（本任务）",
+      "extension": [
+        "Ashby 超稳定系统/Homeostat",
+        "Beer 可行系统模型",
+        "香农纠错码"
+      ],
+      "source_file": "本目录 `2026-12-23_必要多样性.md`"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23",
+      "project": "主工程（三项目联合）",
+      "title": "名次的价格",
+      "concepts_raw": "排序评估与 NDCG；DCG/IDCG 与 log2 位置折扣；线性/指数增益；AUC vs NDCG@10 名次漂移；点击位置偏差；LambdaRank；Lost in the Middle",
+      "concepts": [
+        "排序评估与 NDCG",
+        "DCG/IDCG 与 log2 位置折扣",
+        "线性/指数增益",
+        "AUC vs NDCG@10 名次漂移",
+        "点击位置偏差",
+        "LambdaRank",
+        "Lost in the Middle"
+      ],
+      "terms": [
+        "AUC",
+        "DCG",
+        "IDCG",
+        "LambdaRank",
+        "Lost",
+        "Middle",
+        "NDCG",
+        "in",
+        "log2",
+        "the",
+        "vs"
+      ],
+      "level": "第 5 档",
+      "extension": [
+        "局部依赖检验",
+        "IRT 三参数模型",
+        "工具变量与断点回归",
+        "RRF 排序聚合性质"
+      ],
+      "source_file": "（项目内归档，只读）"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23",
+      "project": "主工程",
+      "title": "被筛掉的那一半",
+      "concepts_raw": "选择偏倚；伯克森悖论与对撞变量；Heckman 1979；逆概率加权；样本量治不了选择偏倚",
+      "concepts": [
+        "选择偏倚",
+        "伯克森悖论与对撞变量",
+        "Heckman 1979",
+        "逆概率加权",
+        "样本量治不了选择偏倚"
+      ],
+      "terms": [
+        "Heckman"
+      ],
+      "level": "第 4 档",
+      "extension": [
+        "敏感性分析",
+        "Heckman 两步估计",
+        "缺失数据机制"
+      ],
+      "source_file": "（项目内归档，只读）"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23",
+      "project": "场景工程",
+      "title": "多修一条路，所有人都慢了：布雷斯悖论",
+      "concepts_raw": "布雷斯悖论；用户均衡 vs 社会最优；无政府代价（线性延迟 4/3）；启发式非单调",
+      "concepts": [
+        "布雷斯悖论",
+        "用户均衡 vs 社会最优",
+        "无政府代价（线性延迟 4/3）",
+        "启发式非单调"
+      ],
+      "terms": [
+        "vs"
+      ],
+      "level": "第 4 篇",
+      "extension": [
+        "公地悲剧与机制设计",
+        "拥堵定价",
+        "启发式对照实验"
+      ],
+      "source_file": "（项目内归档，只读）"
+    },
+    {
+      "source": "..\\ModelEvalLab\\docs\\每日认知拓展\\index.md",
+      "root_label": "每日认知拓展",
+      "date": "2026-12-23",
+      "project": "场景工程",
+      "title": "一次只能拿四块：认知负荷理论",
+      "concepts_raw": "认知负荷理论（Sweller 1988；2019 修订）；工作记忆约 4 组块；内在/外在负荷；分心注意效应；样例效应",
+      "concepts": [
+        "认知负荷理论（Sweller 1988",
+        "2019 修订）",
+        "工作记忆约 4 组块",
+        "内在/外在负荷",
+        "分心注意效应",
+        "样例效应"
+      ],
+      "terms": [
+        "Sweller"
+      ],
+      "level": "第 5 篇",
+      "extension": [
+        "信息论冗余与纠错",
+        "界面渐进披露",
+        "样例与练习设计"
+      ],
+      "source_file": "（项目内归档，只读）"
+    }
+  ],
+  "covered_topics": [
+    "分数算得准，可它量的是「什么」",
+    "信度 vs 效度；内容/效标/构念效度；Cronbach & Meehl 1955；三角互证；Messick 1995",
+    "三个不完美的裁判",
+    "潜在类别分析（LCA）；2×2×2 数格子与可识别性（3 判据恰好识别，4 判据才能检验）；条件独立/局部依赖；Dawid-Skene 1979；Hui & Walter 1980；C02 锚点聚类",
+    "误差的分账",
+    "概化理论（G 理论，Cronbach 等 1972）；面与方差分量；相对误差 σ²_δ vs 绝对误差 σ²_Δ；Eρ² 与 Φ；D-study 与 Spearman-Brown 特例；容许观测全域；视频 QA 七项检查与 64 分阈值",
+    "被筛掉的那一半",
+    "选择偏倚；伯克森悖论（Berkson 1946）；对撞变量/条件化；采集源 176→27、看板 ≥60 截断、128 条分歧对三只筛子；Heckman 1979；Zadrozny 2004；Torralba & Efros 2011；三个问答 + 8 条参考链接",
+    "名次的价格",
+    "排序评估与 NDCG（Järvelin & Kekäläinen 2002）；DCG/IDCG 与 log2 位置折扣；线性增益 rel vs 指数增益 2^rel−1；档 B2 的 AUC 与 NDCG@10 名次漂移（ρ=0.9011；wide_deep AUC 0.6933 第 1、NDCG@10 0.843 第 4；tapjfnn 0.863 第 1；随机基线 0.796、norm_pos 0.233）；Thurstone 1927 / Bradley–Terry 1952 等级测量；Craswell 2008 点击位置偏差；Wang 2016 选择偏倚 LTR；Liu 2009 三分类；Burges 2010 LambdaRank",
+    "分数算得准，可它量的是「什么」",
+    "信度 vs 效度；内容/效标/构念效度；Cronbach & Meehl 1955；Messick 1995",
+    "验证这一半——生成与验证的难度不对称",
+    "生成/验证难度不对称；P vs NP 的判别证书直觉；验证成本决定架构分工",
+    "三个不完美的裁判",
+    "潜在类别分析（LCA）；条件独立/局部依赖；Dawid-Skene 1979；Hui & Walter 1980",
+    "总体赢了，每一组都输了——辛普森悖论",
+    "辛普森悖论；混杂变量；看百分数先看分母",
+    "误差的分账",
+    "概化理论（G 理论）；面与方差分量；相对误差 σ²_δ vs 绝对误差 σ²_Δ；Eρ² 与 Φ；D-study",
+    "一旦数字变成目标：古德哈特定律",
+    "古德哈特定律（Goodhart 1975；Strathern 1997）；坎贝尔定律（Campbell 1979）；reward hacking / specification gaming",
+    "只有多样性才能对付多样性",
+    "必要多样性定律（Ashby 1956/1958）；V_o ≥ V_d − V_r；Conant–Ashby 良好调节器定理",
+    "名次的价格",
+    "排序评估与 NDCG；DCG/IDCG 与 log2 位置折扣；线性/指数增益；AUC vs NDCG@10 名次漂移；点击位置偏差；LambdaRank；Lost in the Middle",
+    "被筛掉的那一半",
+    "选择偏倚；伯克森悖论与对撞变量；Heckman 1979；逆概率加权；样本量治不了选择偏倚",
+    "多修一条路，所有人都慢了：布雷斯悖论",
+    "布雷斯悖论；用户均衡 vs 社会最优；无政府代价（线性延迟 4/3）；启发式非单调",
+    "一次只能拿四块：认知负荷理论",
+    "认知负荷理论（Sweller 1988；2019 修订）；工作记忆约 4 组块；内在/外在负荷；分心注意效应；样例效应"
+  ],
+  "covered_terms": [
+    "AUC",
+    "Ashby",
+    "B2",
+    "Berkson",
+    "Bradley",
+    "Burges",
+    "C02",
+    "Campbell",
+    "Conant",
+    "Craswell",
+    "Cronbach",
+    "D-study",
+    "DCG",
+    "Dawid-Skene",
+    "Efros",
+    "Goodhart",
+    "Heckman",
+    "Hui",
+    "IDCG",
+    "LCA",
+    "LTR",
+    "LambdaRank",
+    "Liu",
+    "Lost",
+    "Meehl",
+    "Messick",
+    "Middle",
+    "NDCG",
+    "NP",
+    "QA",
+    "Spearman-Brown",
+    "Strathern",
+    "Sweller",
+    "Terry",
+    "Thurstone",
+    "Torralba",
+    "Walter",
+    "Wang",
+    "Zadrozny",
+    "gaming",
+    "hacking",
+    "in",
+    "log2",
+    "rel",
+    "reward",
+    "specification",
+    "tapjfnn",
+    "the",
+    "vs"
+  ],
+  "next_candidates": [
+    "控制论线：Ashby 超稳定系统 / Homeostat；Beer 可行系统模型（VSM）与 variety engineering",
+    "信息论线：香农纠错码与信道容量（与必要多样性同源）",
+    "主工程 线：局部依赖检验、IRT 三参数模型、Heckman 两步估计与缺失数据",
+    "场景工程 线：公地悲剧 / 机制设计、拥堵定价、重排启发式非单调边界",
+    "本站 线：Lost in the Middle 与上下文位置效应、RRF 融合、无偏 learning-to-rank"
+  ],
+  "levels": [
+    "第 1 档（2026-12-21）：测量效度 · 一致性证据与效度证据的区分",
+    "第 2 档（2026-12-22）：无金标准下的真值估计 · 潜在类别分析与条件独立",
+    "第 3 档（2026-12-23）：误差分账 · 概化理论、方差分量与相对/绝对误差",
+    "第 4 档（2026-12-23 新规范试跑）：选择偏倚与对撞变量 · 伯克森悖论、Heckman 校正、数据集偏差",
+    "第 5 档（2026-12-23 三项目联合首篇）：排序评估与 NDCG · 位置折扣、分级相关度、线性/指数增益、AUC 与 NDCG 名次漂移、点击位置偏差、LambdaRank",
+    "下一档候选：局部依赖检验 · IRT 三参数模型 · 工具变量与断点回归 · 动态时窗与序列决策（RouteLab 排线） · 检索融合的理论边界（RRF 的排序聚合性质）"
+  ],
+  "stats": {
+    "roots": 3,
+    "articles": 16,
+    "next_candidates": 5,
+    "levels": 6
+  }
+}

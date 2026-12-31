@@ -1,0 +1,2405 @@
+{
+  "schema_version": "2.0",
+  "signatures": {
+    "queue_congestion": "排队拥塞/背压",
+    "feedback_delay": "反馈延迟",
+    "flow_control": "流量节流/限流",
+    "hysteresis_recovery": "滞回与恢复阈值",
+    "sparse_signal": "稀疏信号提取",
+    "noisy_channel": "噪声信道/抗干扰",
+    "credit_assignment": "贡献归因/信用分配",
+    "explore_exploit": "探索利用权衡",
+    "combinatorial_search": "组合搜索/最优停止",
+    "cold_start": "冷启动/冷区域探测",
+    "adverse_selection": "逆向选择/劣质驱逐良币",
+    "moral_hazard": "道德风险/激励错位",
+    "adversarial_noise": "对抗污染/欺诈",
+    "cascade_failure": "级联失效",
+    "redundancy_resilience": "冗余与韧性",
+    "correlated_failure": "共因失效",
+    "priority_inversion": "优先级反转/饥饿",
+    "budget_allocation": "预算分配",
+    "resource_scarcity": "资源稀缺/耗竭",
+    "two_sided_matching": "双边匹配",
+    "preference_revelation": "偏好显示/隐瞒",
+    "information_asymmetry": "信息不对称",
+    "timing_scheduling": "时机/窗口调度",
+    "phase_transition": "相变/临界阈值",
+    "spatial_spreading": "空间扩散/蔓延",
+    "pathway_redundancy": "旁路/环路冗余",
+    "material_cycle": "物质循环/转化",
+    "competition_exclusion": "竞争排斥/共存",
+    "degradation_aging": "老化/疲劳累积",
+    "calibration_drift": "校准漂移",
+    "surprise_serendipity": "意外发现/稀有事件捕获",
+    "boundary_isolation": "隔离/检疫/边界阻断",
+    "reputation_trust": "声誉与信任累积"
+  },
+  "families": {
+    "biology_ecology": "生物与生态系统机制（含常见生物类比陈词源）",
+    "economics_finance": "经济学、定价与保险精算",
+    "law_governance": "法律、司法、证据与海事救助制度",
+    "plant_forest": "植物栽培、森林经营与营林实践",
+    "soil_agriculture": "土壤管理、灌溉施肥与堆肥农业",
+    "animal_aquaculture": "养蜂与水产养殖管理",
+    "food_fermentation": "传统发酵、乳制品与茶叶加工",
+    "food_safety_coldchain": "食品安全体系与冷链追溯",
+    "metallurgy_materials": "金属材料、焊接、玻璃与无机材料加工",
+    "chemistry_process": "结晶、分离与化工过程操作",
+    "thermal_energy": "锅炉、汽轮机与工业换热热力过程",
+    "water_environment": "膜分离、活性污泥与水环境处理",
+    "geoscience": "地质、地震、火山、岩溶与冰芯地球科学",
+    "hydrology_coastal": "河口海岸水文与径潮动力",
+    "archaeology_chronology": "考古地层、科技测年与树轮年代学",
+    "medicine_pharmacy": "临床药理、放射治疗与药代动力学",
+    "public_health_clinical": "公共卫生、检验质控、急诊与临床护理安全",
+    "sports_outdoor": "竞技体能、力量训练与户外运动安全",
+    "games_strategy": "围棋、桥牌等策略博弈",
+    "performing_music": "戏剧调度、管弦乐与即兴音乐实践",
+    "conservation_archives": "博物馆预防性保护、古籍修复与档案鉴定",
+    "precision_metrology": "几何量计量、质量溯源与光刻对准",
+    "craft_manufacturing": "无损检测与工业制造工艺选择",
+    "power_electrical": "电网运行、继电保护与光伏可靠性",
+    "transport_aviation": "航空流量管理与飞行运行决策",
+    "rail_operations": "铁路信号闭塞与行车组织",
+    "maritime_port": "船闸通航、港口装卸与海上避碰规则",
+    "operations_research": "运筹学、排队模型与资源优化",
+    "physics_engineering": "物理学与波动工程基础"
+  },
+  "domains": [
+    {
+      "id": "evolutionary_biology",
+      "name_zh": "进化生物学",
+      "name_en": "Evolutionary Biology",
+      "family": "biology_ecology",
+      "tags": [
+        "competition_exclusion",
+        "explore_exploit",
+        "spatial_spreading",
+        "phase_transition"
+      ],
+      "mechanisms": [
+        "自然选择与适合度差异",
+        "遗传漂变与奠基者效应",
+        "基因流与突变输入",
+        "协同进化与军备竞赛"
+      ],
+      "query_en": [
+        "natural selection fitness landscape empirical",
+        "genetic drift founder effect population",
+        "coevolutionary arms race mechanism"
+      ],
+      "cliche_for": [
+        "explore_exploit",
+        "competition_exclusion",
+        "credit_assignment",
+        "redundancy_resilience"
+      ],
+      "near_cs": false,
+      "aliases": [
+        "演化论",
+        "进化论",
+        "达尔文进化",
+        "物竞天择"
+      ]
+    },
+    {
+      "id": "adaptive_immune",
+      "name_zh": "适应性免疫学",
+      "name_en": "Adaptive Immunology",
+      "family": "biology_ecology",
+      "tags": [
+        "boundary_isolation",
+        "adversarial_noise",
+        "noisy_channel",
+        "redundancy_resilience"
+      ],
+      "mechanisms": [
+        "克隆选择与淋巴细胞扩增",
+        "抗原亲和成熟",
+        "免疫记忆细胞维持",
+        "主要组织相容性复合体抗原提呈"
+      ],
+      "query_en": [
+        "clonal selection affinity maturation mechanism",
+        "immunological memory durability",
+        "MHC antigen presentation processing"
+      ],
+      "cliche_for": [
+        "adversarial_noise",
+        "boundary_isolation",
+        "cascade_failure",
+        "redundancy_resilience",
+        "noisy_channel"
+      ],
+      "near_cs": false,
+      "aliases": [
+        "免疫系统",
+        "免疫防御",
+        "抗体免疫"
+      ]
+    },
+    {
+      "id": "ecosystem_niche",
+      "name_zh": "群落生态与生态位理论",
+      "name_en": "Community Ecology and Niche Theory",
+      "family": "biology_ecology",
+      "tags": [
+        "resource_scarcity",
+        "competition_exclusion",
+        "material_cycle",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "资源利用分化与生态位分割",
+        "竞争排斥与稳定共存条件",
+        "营养级联效应",
+        "奠基种与关键种功能冗余"
+      ],
+      "query_en": [
+        "niche partitioning coexistence competition",
+        "trophic cascade empirical study",
+        "keystone species functional redundancy"
+      ],
+      "cliche_for": [
+        "competition_exclusion",
+        "resource_scarcity",
+        "spatial_spreading",
+        "explore_exploit"
+      ],
+      "near_cs": false,
+      "aliases": [
+        "生态位",
+        "生态系统"
+      ]
+    },
+    {
+      "id": "brain_neural_plasticity",
+      "name_zh": "神经可塑性与突触学习",
+      "name_en": "Neural Plasticity and Synaptic Learning",
+      "family": "biology_ecology",
+      "tags": [
+        "credit_assignment",
+        "explore_exploit",
+        "calibration_drift",
+        "sparse_signal"
+      ],
+      "mechanisms": [
+        "长时程增强与突触权重调整",
+        "脉冲时序依赖可塑性",
+        "神经调质多巴胺奖励预测误差信号",
+        "突触稳态缩放防过度兴奋"
+      ],
+      "query_en": [
+        "spike timing dependent plasticity",
+        "dopamine reward prediction error learning",
+        "homeostatic synaptic scaling"
+      ],
+      "cliche_for": [
+        "credit_assignment",
+        "explore_exploit",
+        "sparse_signal",
+        "feedback_delay",
+        "calibration_drift"
+      ],
+      "near_cs": false,
+      "aliases": [
+        "大脑",
+        "神经突触",
+        "像大脑一样"
+      ]
+    },
+    {
+      "id": "ant_foraging",
+      "name_zh": "蚂蚁觅食行为学",
+      "name_en": "Ant Foraging Behavior",
+      "family": "biology_ecology",
+      "tags": [
+        "explore_exploit",
+        "pathway_redundancy",
+        "spatial_spreading",
+        "combinatorial_search"
+      ],
+      "mechanisms": [
+        "信息素正反馈路径强化",
+        "信息素蒸发抑制拥堵旧路径",
+        "多食物源巡逻侦察工蚁分工",
+        "双桥选择实验中的路径收敛"
+      ],
+      "query_en": [
+        "ant foraging pheromone trail evaporation",
+        "ant colony double bridge experiment",
+        "foraging trail recruitment dynamics"
+      ],
+      "cliche_for": [
+        "queue_congestion",
+        "explore_exploit",
+        "pathway_redundancy",
+        "combinatorial_search"
+      ],
+      "near_cs": false,
+      "aliases": [
+        "蚁群",
+        "蚁群算法",
+        "蚂蚁搬家"
+      ]
+    },
+    {
+      "id": "bee_colony",
+      "name_zh": "社会性蜂群觅食与分蜂决策",
+      "name_en": "Honeybee Foraging and Swarm Decision Making",
+      "family": "biology_ecology",
+      "tags": [
+        "preference_revelation",
+        "explore_exploit",
+        "timing_scheduling",
+        "budget_allocation"
+      ],
+      "mechanisms": [
+        "摆尾舞传递蜜源方位与收益",
+        "舞蹈频率随蜜源收益衰减",
+        "侦察蜂 quorum sensing 群体筑巢决策",
+        "采集蜂与接收蜂负荷率匹配"
+      ],
+      "query_en": [
+        "honeybee waggle dance recruitment quality",
+        "honeybee swarm quorum sensing decision",
+        "bee forager receiver balance"
+      ],
+      "cliche_for": [
+        "explore_exploit",
+        "preference_revelation",
+        "credit_assignment",
+        "budget_allocation"
+      ],
+      "near_cs": false,
+      "aliases": [
+        "蜂群",
+        "蜂群算法",
+        "蜜蜂采蜜"
+      ]
+    },
+    {
+      "id": "free_market_pricing",
+      "name_zh": "自由市场定价与拍卖机制",
+      "name_en": "Market Pricing and Auction Mechanisms",
+      "family": "economics_finance",
+      "tags": [
+        "resource_scarcity",
+        "preference_revelation",
+        "budget_allocation",
+        "information_asymmetry"
+      ],
+      "mechanisms": [
+        "供需价格出清与边际定价",
+        "双重拍卖买卖报价撮合",
+        "套利驱动跨区域价差收敛",
+        "维克里拍卖次高价激励真实报价"
+      ],
+      "query_en": [
+        "double auction price discovery efficiency",
+        "marginal cost pricing market equilibrium",
+        "Vickrey second price auction truthfulness"
+      ],
+      "cliche_for": [
+        "resource_scarcity",
+        "budget_allocation",
+        "two_sided_matching",
+        "adverse_selection",
+        "information_asymmetry"
+      ],
+      "near_cs": false,
+      "aliases": [
+        "市场经济",
+        "供需定价",
+        "自由市场",
+        "价格机制"
+      ]
+    },
+    {
+      "id": "generic_queueing",
+      "name_zh": "排队论与运筹排队应用",
+      "name_en": "Queueing Theory and Queueing Operations",
+      "family": "operations_research",
+      "tags": [
+        "queue_congestion",
+        "priority_inversion",
+        "flow_control",
+        "timing_scheduling"
+      ],
+      "mechanisms": [
+        "泊松到达与负指数服务时间假设",
+        "M/M/1 稳态队长与利用率关系",
+        "优先权排队与非抢占优先级队列",
+        "利特尔法则库存等待时间关系"
+      ],
+      "query_en": [
+        "M/M/1 queue waiting time utilization",
+        "priority queueing nonpreemptive service",
+        "Little law queue inventory"
+      ],
+      "cliche_for": [
+        "queue_congestion",
+        "priority_inversion",
+        "timing_scheduling",
+        "flow_control"
+      ],
+      "near_cs": true,
+      "aliases": [
+        "排队论",
+        "排队模型"
+      ]
+    },
+    {
+      "id": "physics_wave_metaphor",
+      "name_zh": "波动干涉与共振现象",
+      "name_en": "Wave Interference and Resonance",
+      "family": "physics_engineering",
+      "tags": [
+        "noisy_channel",
+        "phase_transition",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "相干波叠加相长与相消干涉",
+        "共振频带选择性放大",
+        "多普勒频移测速",
+        "衍射极限与空间分辨约束"
+      ],
+      "query_en": [
+        "coherent wave interference phase",
+        "resonance quality factor damping",
+        "diffraction limit spatial resolution"
+      ],
+      "cliche_for": [
+        "noisy_channel",
+        "phase_transition",
+        "spatial_spreading",
+        "cascade_failure"
+      ],
+      "near_cs": false,
+      "aliases": [
+        "波粒二象性",
+        "量子力学硬类比"
+      ]
+    },
+    {
+      "id": "insurance_credibility",
+      "name_zh": "非寿险精算与信度定价",
+      "name_en": "Non-life Actuarial Science and Credibility",
+      "family": "economics_finance",
+      "tags": [
+        "credit_assignment",
+        "adverse_selection",
+        "moral_hazard",
+        "budget_allocation"
+      ],
+      "mechanisms": [
+        "Bühlmann 信度权重在个体经验与集体均值间分配",
+        "链梯法已发生未报告赔款 IBNR 估计",
+        "无赔款优待 NCD 奖惩因子设计",
+        "免赔额与责任限额对道德风险的约束"
+      ],
+      "query_en": [
+        "Buhlmann credibility premium experience rating",
+        "chain ladder IBNR reserving method",
+        "no claim discount moral hazard insurance"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "common_law_precedent",
+      "name_zh": "普通法判例推理",
+      "name_en": "Common Law Precedent Reasoning",
+      "family": "law_governance",
+      "tags": [
+        "credit_assignment",
+        "information_asymmetry",
+        "boundary_isolation",
+        "preference_revelation"
+      ],
+      "mechanisms": [
+        "遵循先例 stare decisis 约束下级法院",
+        "判决理由 ratio decidendi 与附带意见区分",
+        "案件事实区分 distinguishing technique",
+        "推翻先例的权威层级与论证门槛"
+      ],
+      "query_en": [
+        "stare decisis ratio decidendi distinguishing",
+        "common law precedent distinguishing technique",
+        "overruling precedent judicial authority"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "evidence_chain_custody",
+      "name_zh": "司法证据保管链管理",
+      "name_en": "Legal Evidence Chain of Custody",
+      "family": "law_governance",
+      "tags": [
+        "credit_assignment",
+        "boundary_isolation",
+        "adversarial_noise",
+        "redundancy_resilience"
+      ],
+      "mechanisms": [
+        "物证采集封存签字与编号唯一化",
+        "每次移交时间地点经手人双签登记",
+        "防拆封条与温湿度保管环境记录",
+        "保管链断裂时证据可采性审查"
+      ],
+      "query_en": [
+        "forensic evidence chain of custody integrity",
+        "evidence admissibility chain of custody break",
+        "forensic sample tamper evident sealing"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "maritime_salvage_principle",
+      "name_zh": "海难救助法律制度",
+      "name_en": "Maritime Salvage Law",
+      "family": "law_governance",
+      "tags": [
+        "moral_hazard",
+        "adverse_selection",
+        "credit_assignment",
+        "reputation_trust"
+      ],
+      "mechanisms": [
+        "无效果无报酬 no cure no pay 原则",
+        "救助报酬与获救财产价值及救助风险挂钩",
+        "特别补偿条款防止环境损害激励缺失",
+        "被救助方自愿请求与救助合同成立要件"
+      ],
+      "query_en": [
+        "maritime salvage no cure no pay principle",
+        "salvage award special compensation SCOPIC",
+        "marine salvage reward criteria"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "mycorrhizal_networks",
+      "name_zh": "菌根真菌与菌丝网络",
+      "name_en": "Mycorrhizal Fungi and Hyphal Networks",
+      "family": "biology_ecology",
+      "tags": [
+        "material_cycle",
+        "resource_scarcity",
+        "pathway_redundancy",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "丛枝菌根丛枝界面磷转运",
+        "外生菌根菌鞘与外延菌丝扩大吸收面积",
+        "菌丝分泌磷酸酶矿化有机磷",
+        "宿主植物碳分配换取菌根养分"
+      ],
+      "query_en": [
+        "arbuscular mycorrhizal phosphorus transport interface",
+        "ectomycorrhizal extraradical hyphae nutrient uptake",
+        "mycorrhizal carbon for nutrients exchange"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "root_exudation",
+      "name_zh": "根系分泌物与根际互作",
+      "name_en": "Root Exudation and Rhizosphere Interactions",
+      "family": "plant_forest",
+      "tags": [
+        "material_cycle",
+        "spatial_spreading",
+        "competition_exclusion",
+        "resource_scarcity"
+      ],
+      "mechanisms": [
+        "柠檬酸与苹果酸分泌活化土壤难溶磷",
+        "根系黏液促进根际土壤微团聚体黏结",
+        "化感物质抑制邻近植物种子萌发",
+        "特定糖类与黄酮分泌物招募根际促生菌"
+      ],
+      "query_en": [
+        "root exudates organic acids phosphorus mobilization",
+        "rhizosphere microbial recruitment root exudates",
+        "root exudate allelopathy mechanism"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "coral_symbiosis",
+      "name_zh": "珊瑚礁共生生态",
+      "name_en": "Coral Symbiosis Ecology",
+      "family": "biology_ecology",
+      "tags": [
+        "material_cycle",
+        "resource_scarcity",
+        "boundary_isolation",
+        "cascade_failure"
+      ],
+      "mechanisms": [
+        "虫黄藻光合碳向珊瑚宿主转移",
+        "宿主回收含氮废物抑制共生藻过度增殖",
+        "热应激下共生藻丢失与白化后补充",
+        "珊瑚表面黏液层微生物屏障"
+      ],
+      "query_en": [
+        "coral Symbiodiniaceae carbon translocation",
+        "coral bleaching symbiont shuffling recovery",
+        "coral mucus microbiome defense"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "hydrothermal_vent_ecology",
+      "name_zh": "深海热液喷口生态",
+      "name_en": "Deep-sea Hydrothermal Vent Ecology",
+      "family": "biology_ecology",
+      "tags": [
+        "material_cycle",
+        "spatial_spreading",
+        "resource_scarcity",
+        "competition_exclusion"
+      ],
+      "mechanisms": [
+        "硫氧化菌与甲烷氧化菌化能合成固定碳",
+        "高温还原流体与冷海水混合梯度定殖",
+        "贻贝鳃部硫氧化内共生供养",
+        "喷口熄灭与迁移导致群落局地演替"
+      ],
+      "query_en": [
+        "hydrothermal vent chemosynthesis sulfur oxidation",
+        "hydrothermal vent microbial mixing gradient",
+        "deep sea mussel sulfur oxidizing symbiosis"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "plant_grafting",
+      "name_zh": "植物嫁接技术",
+      "name_en": "Plant Grafting Practice",
+      "family": "plant_forest",
+      "tags": [
+        "material_cycle",
+        "boundary_isolation",
+        "resource_scarcity",
+        "feedback_delay"
+      ],
+      "mechanisms": [
+        "砧木与接穗形成层对齐贴合",
+        "愈伤组织桥接与维管束重新连通",
+        "嫁接口保湿遮阴降低接穗蒸腾失水",
+        "利用砧木抗病抗逆与土传病害隔离性状"
+      ],
+      "query_en": [
+        "plant graft union vascular reconnection",
+        "graft compatibility callus bridge formation",
+        "rootstock disease resistance grafting"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "soil_salinity_leaching",
+      "name_zh": "盐碱土洗盐与改良",
+      "name_en": "Saline Soil Leaching and Reclamation",
+      "family": "soil_agriculture",
+      "tags": [
+        "material_cycle",
+        "flow_control",
+        "resource_scarcity",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "饱和提取液电导率测定土壤盐分",
+        "淋洗定额与盐分淋洗分数计算",
+        "暗管或明沟排水降低地下水位至临界深度以下",
+        "石膏施用钙离子置换交换性钠"
+      ],
+      "query_en": [
+        "saline soil leaching requirement drainage",
+        "gypsum reclamation sodic soil sodium replacement",
+        "subsurface drainage water table salinity"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "soil_aggregate_no_till",
+      "name_zh": "土壤团粒结构与免耕保护",
+      "name_en": "Soil Aggregation and No-till Conservation",
+      "family": "soil_agriculture",
+      "tags": [
+        "material_cycle",
+        "degradation_aging",
+        "spatial_spreading",
+        "resource_scarcity"
+      ],
+      "mechanisms": [
+        "植物根系与菌丝缠绕促进大团聚体形成",
+        "有机质与多糖胶结微团聚体",
+        "免耕地表秸秆覆盖抑制雨滴击溅破坏",
+        "圆锥贯入阻力监测土壤压实层"
+      ],
+      "query_en": [
+        "soil aggregate formation roots fungal hyphae",
+        "no till residue cover aggregate stability",
+        "soil compaction penetration resistance tillage"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "prescribed_fire_fuel",
+      "name_zh": "森林计划烧除与可燃物管理",
+      "name_en": "Prescribed Burning and Fuel Management",
+      "family": "plant_forest",
+      "tags": [
+        "timing_scheduling",
+        "boundary_isolation",
+        "phase_transition",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "可燃物含水率窗口判定适宜点火期",
+        "点烧方式与火线强度按处方控制",
+        "风速相对湿度与火行为预报审批窗口",
+        "保留未烧斑块维持林下避难所"
+      ],
+      "query_en": [
+        "prescribed burning fuel moisture window",
+        "prescribed fire behavior intensity control",
+        "patch mosaic prescribed burning refuge"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "forest_gap_silviculture",
+      "name_zh": "林窗更新与择伐经营",
+      "name_en": "Forest Gap Dynamics and Selection Silviculture",
+      "family": "plant_forest",
+      "tags": [
+        "spatial_spreading",
+        "resource_scarcity",
+        "competition_exclusion",
+        "timing_scheduling"
+      ],
+      "mechanisms": [
+        "林窗大小控制林下光环境促进天然更新",
+        "择伐强度与保留木空间分布设计",
+        "目标树单株抚育伐促进干形生长",
+        "幼树耐阴性差异与林冠释放时机匹配"
+      ],
+      "query_en": [
+        "forest canopy gap size regeneration light",
+        "selection cutting residual stand structure",
+        "crop tree release silviculture growth"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "fertigation_ion_antagonism",
+      "name_zh": "水肥一体化与无土营养液调控",
+      "name_en": "Fertigation and Nutrient Solution Management",
+      "family": "soil_agriculture",
+      "tags": [
+        "flow_control",
+        "calibration_drift",
+        "feedback_delay",
+        "material_cycle"
+      ],
+      "mechanisms": [
+        "营养液电导率 EC 与 pH 在线校准滴灌",
+        "滴灌脉冲频率防止基质表层盐分累积",
+        "钙镁钾离子比例调配防单离子拮抗吸收障碍",
+        "滴灌末端压力补偿灌水器与定期冲洗"
+      ],
+      "query_en": [
+        "fertigation EC pH control drip irrigation",
+        "hydroponic nutrient solution ion antagonism",
+        "pulse irrigation salinity root zone management"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "compost_thermophilic",
+      "name_zh": "好氧堆肥与嗜热发酵",
+      "name_en": "Aerobic Composting and Thermophilic Composting",
+      "family": "soil_agriculture",
+      "tags": [
+        "material_cycle",
+        "feedback_delay",
+        "phase_transition",
+        "timing_scheduling"
+      ],
+      "mechanisms": [
+        "定期翻堆补充氧气并打散厌氧微区",
+        "碳氮比与调理剂孔隙度配料",
+        "嗜热期温度维持实现卫生无害化",
+        "种子发芽指数测定判断堆肥腐熟度"
+      ],
+      "query_en": [
+        "compost turning oxygen thermophilic phase",
+        "composting C/N ratio porosity temperature",
+        "compost maturity seed germination index"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "bee_overwintering",
+      "name_zh": "蜂群越冬饲养管理",
+      "name_en": "Honeybee Colony Overwintering Management",
+      "family": "animal_aquaculture",
+      "tags": [
+        "feedback_delay",
+        "resource_scarcity",
+        "boundary_isolation",
+        "hysteresis_recovery"
+      ],
+      "mechanisms": [
+        "越冬蜂团收缩与代谢产热维持巢温",
+        "秋季培育无哺育任务适龄越冬蜂",
+        "越冬前补足成熟蜂蜜或糖浆饲料贮备",
+        "缩小巢门防寒风侵袭并防盗蜂侵入"
+      ],
+      "query_en": [
+        "honeybee winter cluster thermoregulation",
+        "overwintering honeybee food stores colony",
+        "bee colony entrance reduction wintering"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "pond_aerator_do",
+      "name_zh": "池塘溶氧与增氧机调度",
+      "name_en": "Pond Dissolved Oxygen and Aeration Management",
+      "family": "animal_aquaculture",
+      "tags": [
+        "hysteresis_recovery",
+        "feedback_delay",
+        "timing_scheduling",
+        "resource_scarcity"
+      ],
+      "mechanisms": [
+        "黎明前溶氧低谷监测与提前开机增氧",
+        "溶氧探头上下限阈值自动启停增氧机",
+        "水车式与叶轮式增氧机形成水流与气水界面更新",
+        "晴天午后开增氧机打破温跃层偿还氧债"
+      ],
+      "query_en": [
+        "aquaculture pond dissolved oxygen aerator control",
+        "pond oxygen depletion dawn threshold",
+        "aeration stratification pond oxygen debt"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "soy_sauce_koji",
+      "name_zh": "酱油制曲与高盐稀态发酵",
+      "name_en": "Soy Sauce Koji and Moromi Fermentation",
+      "family": "food_fermentation",
+      "tags": [
+        "feedback_delay",
+        "flow_control",
+        "phase_transition",
+        "material_cycle"
+      ],
+      "mechanisms": [
+        "米曲霉纯种孢子接种蒸料冷却曲料",
+        "制曲房品温与通风湿度分段控制",
+        "翻曲打散菌丝结块并补充曲层氧气",
+        "盐水浓度控制杂菌同时保留耐盐酵母与乳酸菌发酵"
+      ],
+      "query_en": [
+        "soy sauce koji temperature turning Aspergillus oryzae",
+        "high salt liquid state moromi fermentation",
+        "soy sauce koji aeration moisture control"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "solid_state_qu_turning",
+      "name_zh": "固态大曲发酵与翻曲控温",
+      "name_en": "Solid-state Daqu Fermentation and Turning",
+      "family": "food_fermentation",
+      "tags": [
+        "feedback_delay",
+        "hysteresis_recovery",
+        "timing_scheduling",
+        "flow_control"
+      ],
+      "mechanisms": [
+        "曲块入室间距排列保障通风散热",
+        "品温前缓后火阶段控温曲线管理",
+        "潮火期翻曲上下倒换匀温排湿",
+        "成曲糖化力液化力与水分指标验收"
+      ],
+      "query_en": [
+        "Daqu fermentation temperature turning moisture",
+        "solid state fermentation Daqu microbial succession",
+        "Daqu saccharification power quality control"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "tea_withering_oxidation",
+      "name_zh": "茶叶萎凋与做青氧化控制",
+      "name_en": "Tea Withering and Oxidation Processing",
+      "family": "food_fermentation",
+      "tags": [
+        "feedback_delay",
+        "phase_transition",
+        "material_cycle",
+        "timing_scheduling"
+      ],
+      "mechanisms": [
+        "鲜叶摊放萎凋控制失水速率与走水程度",
+        "摇青碰青造成叶缘细胞损伤诱导局部氧化",
+        "杀青高温迅速钝化多酚氧化酶终止酶促氧化",
+        "做青环境温湿度与发酵叶红边比例判定"
+      ],
+      "query_en": [
+        "tea withering moisture loss polyphenol oxidase",
+        "oolong tea shaking oxidation leaf edge",
+        "tea fixation enzyme inactivation temperature"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "cocoa_tempering",
+      "name_zh": "巧克力可可脂调温结晶",
+      "name_en": "Cocoa Butter Tempering",
+      "family": "food_fermentation",
+      "tags": [
+        "phase_transition",
+        "hysteresis_recovery",
+        "timing_scheduling",
+        "feedback_delay"
+      ],
+      "mechanisms": [
+        "诱导稳定晶型 Form V 晶核生成",
+        "冷却结晶后升温熔化不稳定低熔点晶型",
+        "调温保温段维持稳定晶种分散",
+        "利用成品收缩光泽与折断脆性检验调温合格度"
+      ],
+      "query_en": [
+        "cocoa butter tempering Form V crystallization",
+        "chocolate tempering temperature curve seed crystals",
+        "cocoa butter polymorphism thermal stability"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "beer_yeast_cold_conditioning",
+      "name_zh": "啤酒酵母扩培与冷贮成熟",
+      "name_en": "Brewing Yeast Propagation and Cold Conditioning",
+      "family": "food_fermentation",
+      "tags": [
+        "feedback_delay",
+        "degradation_aging",
+        "timing_scheduling",
+        "material_cycle"
+      ],
+      "mechanisms": [
+        "实验室斜面至扩培罐逐级扩大培养控制接种比",
+        "麦汁充氧与酵母代数追踪维持活力",
+        "冷贮低温促进双乙酰还原与蛋白质多酚沉淀澄清",
+        "回收酵母泥洗涤保存并限制重复使用代数防自溶"
+      ],
+      "query_en": [
+        "brewing yeast propagation pitching rate oxygenation",
+        "beer cold conditioning diacetyl reduction maturation",
+        "yeast repitching generation viability autolysis"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "cheese_renet_whey",
+      "name_zh": "奶酪凝乳与乳清排出工艺",
+      "name_en": "Cheese Rennet Coagulation and Whey Expulsion",
+      "family": "food_fermentation",
+      "tags": [
+        "timing_scheduling",
+        "material_cycle",
+        "flow_control",
+        "feedback_delay"
+      ],
+      "mechanisms": [
+        "凝乳酶凝乳时间与切割点软硬度判定",
+        "凝乳块加温搅拌促进乳清收缩排出",
+        "压榨与干盐撒布控制盐分渗透扩散",
+        "成熟库温湿度调控乳酸菌与霉菌蛋白酶脂解成熟"
+      ],
+      "query_en": [
+        "rennet coagulation cutting time cheese curd",
+        "whey expulsion syneresis cheese making",
+        "cheese salting diffusion ripening humidity"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "food_haccp",
+      "name_zh": "食品 HACCP 危害分析与关键控制点",
+      "name_en": "Food HACCP Systems",
+      "family": "food_safety_coldchain",
+      "tags": [
+        "boundary_isolation",
+        "phase_transition",
+        "feedback_delay",
+        "calibration_drift"
+      ],
+      "mechanisms": [
+        "危害分析工作单与显著危害判定树筛选",
+        "关键控制点 CCP 识别与关键限值设定",
+        "关键限值偏离时立即执行纠偏程序并隔离产品",
+        "温度计与金属探测仪校准验证及监控记录复核"
+      ],
+      "query_en": [
+        "HACCP critical control point critical limit",
+        "HACCP corrective action deviation verification",
+        "food safety hazard analysis decision tree"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "cold_chain_traceability",
+      "name_zh": "冷链断链监测与批次追责",
+      "name_en": "Cold Chain Traceability and Excursion Accountability",
+      "family": "food_safety_coldchain",
+      "tags": [
+        "calibration_drift",
+        "feedback_delay",
+        "boundary_isolation",
+        "credit_assignment"
+      ],
+      "mechanisms": [
+        "蓄冷板数量摆放位置与装箱预冷终温配置",
+        "温度记录器与报警阈值记录全程温度曲线",
+        "批次交接温度签字与责任节点可追溯",
+        "超温货品隔离评估品质安全后再决定放行或报废"
+      ],
+      "query_en": [
+        "cold chain temperature excursion traceability",
+        "phase change cold pack payload thermal performance",
+        "cold chain batch traceability responsibility"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "fruit_climacteric_precool",
+      "name_zh": "果蔬呼吸跃变与采后预冷",
+      "name_en": "Fruit Climacteric and Postharvest Precooling",
+      "family": "food_fermentation",
+      "tags": [
+        "phase_transition",
+        "feedback_delay",
+        "resource_scarcity",
+        "calibration_drift"
+      ],
+      "mechanisms": [
+        "呼吸跃变与乙烯释放峰值监测判定采收成熟度",
+        "强制通风压差预冷利用包装孔道对齐风道",
+        "多点果心温度抽检确认预冷均匀度",
+        "匹配品类冷害敏感温度与相对湿度减少失水结露"
+      ],
+      "query_en": [
+        "climacteric fruit ethylene respiratory peak harvest",
+        "forced air precooling pressure cooling uniformity",
+        "postharvest chilling injury relative humidity"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "sintering_kiln_profile",
+      "name_zh": "陶瓷烧结与窑温曲线",
+      "name_en": "Ceramic Sintering and Kiln Firing Profiles",
+      "family": "metallurgy_materials",
+      "tags": [
+        "timing_scheduling",
+        "phase_transition",
+        "feedback_delay",
+        "calibration_drift"
+      ],
+      "mechanisms": [
+        "升温排胶段低速保温排除有机黏结剂防开裂",
+        "烧结保温温度与时间控制致密化速率",
+        "热电偶布点与测温锥校验窑内温差均匀性",
+        "受控降温速率抑制晶粒异常长大与急冷开裂"
+      ],
+      "query_en": [
+        "ceramic sintering firing temperature profile",
+        "kiln temperature uniformity thermocouple burnout schedule",
+        "sintering densification grain growth cooling rate"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "glass_annealing",
+      "name_zh": "玻璃退火应力消除",
+      "name_en": "Glass Annealing and Stress Relief",
+      "family": "metallurgy_materials",
+      "tags": [
+        "feedback_delay",
+        "calibration_drift",
+        "hysteresis_recovery",
+        "degradation_aging"
+      ],
+      "mechanisms": [
+        "在退火点与应变点温区保温消除内应力",
+        "退火窑降温速率与横向温度梯度限制",
+        "偏光应力仪测定残余光程差定量检验退火度",
+        "厚玻璃均热段延长与分区风压控冷"
+      ],
+      "query_en": [
+        "glass annealing strain point residual stress",
+        "glass annealing lehr cooling rate stress birefringence",
+        "thick glass thermal tempering annealing gradient"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "metal_fatigue_fracture",
+      "name_zh": "金属疲劳与断口分析",
+      "name_en": "Metal Fatigue and Fractography",
+      "family": "metallurgy_materials",
+      "tags": [
+        "degradation_aging",
+        "phase_transition",
+        "cascade_failure"
+      ],
+      "mechanisms": [
+        "S-N 曲线与条件疲劳极限循环应力试验",
+        "断口疲劳源疲劳辉纹与瞬断区形貌判读",
+        "缺口应力集中系数与表面光洁度控制",
+        "喷丸强化引入表层残余压应力抑制裂纹萌生"
+      ],
+      "query_en": [
+        "metal fatigue S-N curve endurance limit",
+        "fatigue fracture striations fractography analysis",
+        "shot peening residual compressive stress fatigue"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "welding_residual_stress",
+      "name_zh": "焊接残余应力与变形控制",
+      "name_en": "Welding Residual Stress and Distortion Control",
+      "family": "metallurgy_materials",
+      "tags": [
+        "spatial_spreading",
+        "degradation_aging",
+        "calibration_drift",
+        "feedback_delay"
+      ],
+      "mechanisms": [
+        "分段退焊与对称施焊顺序平衡热输入收缩",
+        "焊前预热与层间温度上限控制冷却速度",
+        "焊后热处理回火降低焊接残余应力峰值",
+        "盲孔法或 X 射线衍射法现场测定表面残余应力"
+      ],
+      "query_en": [
+        "welding residual stress welding sequence heat input",
+        "post weld heat treatment residual stress relief",
+        "blind hole X-ray diffraction residual stress measurement"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "crystallization_supersaturation",
+      "name_zh": "溶液结晶与过饱和度控制",
+      "name_en": "Solution Crystallization and Supersaturation Control",
+      "family": "chemistry_process",
+      "tags": [
+        "phase_transition",
+        "feedback_delay",
+        "material_cycle",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "溶解度曲线与介稳区宽度测定界定安全操作区",
+        "控制降温速率避免自发爆发成核",
+        "加入晶种时机与晶种粒径调控晶体粒度分布",
+        "结晶母液循环套用与杂质排污比例平衡"
+      ],
+      "query_en": [
+        "crystallization metastable zone width cooling rate",
+        "seed crystal addition crystal size distribution",
+        "crystallization mother liquor recycle impurity purge"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "chromatography_displacement",
+      "name_zh": "色谱超载与置换分离",
+      "name_en": "Chromatographic Overload and Displacement Chromatography",
+      "family": "chemistry_process",
+      "tags": [
+        "flow_control",
+        "resource_scarcity",
+        "timing_scheduling",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "吸附等温线测定确定固定相饱和结合容量",
+        "置换剂以更高亲和力前沿推动目标组分按序迁移",
+        "超载上样形成矩形浓度平台提高制备收率",
+        "分步洗脱或梯度洗脱后固定相再生去除残留置换剂"
+      ],
+      "query_en": [
+        "displacement chromatography displacer front overload",
+        "chromatography adsorption isotherm column overload",
+        "preparative chromatography step gradient elution regeneration"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "shell_tube_fouling",
+      "name_zh": "管壳式换热器结垢与清洗",
+      "name_en": "Shell-and-tube Heat Exchanger Fouling and Cleaning",
+      "family": "thermal_energy",
+      "tags": [
+        "degradation_aging",
+        "feedback_delay",
+        "flow_control",
+        "hysteresis_recovery"
+      ],
+      "mechanisms": [
+        "污垢热阻与总传热系数在线核算跟踪结垢趋势",
+        "维持管程临界流速增强壁面剪切防颗粒物沉积",
+        "在线海绵胶球循环清洗冷凝器铜管内壁",
+        "化学循环清洗监测酸液浓度与金属离子析出终点"
+      ],
+      "query_en": [
+        "heat exchanger fouling thermal resistance monitoring",
+        "tube side velocity fouling mitigation",
+        "online sponge ball cleaning condenser tubes"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "membrane_backwashing",
+      "name_zh": "膜污染反冲洗与化学恢复",
+      "name_en": "Membrane Fouling Backwashing and Cleaning",
+      "family": "water_environment",
+      "tags": [
+        "hysteresis_recovery",
+        "flow_control",
+        "degradation_aging",
+        "feedback_delay"
+      ],
+      "mechanisms": [
+        "跨膜压差 TMP 在恒通量下上升趋势监控",
+        "定期反洗通量与脉冲历时参数设定",
+        "气水联合擦洗剥离膜表面滤饼污染层",
+        "化学加强反洗 CEB 与离线清洗 CIP 恢复通量"
+      ],
+      "query_en": [
+        "membrane transmembrane pressure backwashing fouling",
+        "air scour membrane filtration backwash efficiency",
+        "chemically enhanced backwash membrane flux recovery"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "activated_sludge_svi",
+      "name_zh": "活性污泥沉降与回流调控",
+      "name_en": "Activated Sludge Settling and Recycle Control",
+      "family": "water_environment",
+      "tags": [
+        "flow_control",
+        "feedback_delay",
+        "hysteresis_recovery",
+        "timing_scheduling"
+      ],
+      "mechanisms": [
+        "30 分钟污泥容积指数 SVI30 监测污泥沉降性能",
+        "污泥回流比与剩余污泥排放控制污泥龄 SRT",
+        "曝气分区溶解氧控制硝化与异养菌耗氧竞争",
+        "二沉池泥位计联动排泥防止污泥膨胀上浮流失"
+      ],
+      "query_en": [
+        "activated sludge SVI30 sludge bulking control",
+        "sludge retention time recycle ratio nitrification",
+        "secondary clarifier sludge blanket level control"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "ice_core_dating",
+      "name_zh": "冰芯地层采样与定年",
+      "name_en": "Ice Core Stratigraphy and Dating",
+      "family": "geoscience",
+      "tags": [
+        "calibration_drift",
+        "sparse_signal",
+        "noisy_channel",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "气泡封闭深度引起的气体年龄与冰年龄差校正",
+        "季节尘埃峰与氧同位素周期年层计数",
+        "酸性火山喷发化学峰标志层跨冰芯对比",
+        "冰流模型与放射性或已知历史锚点联合约束年龄"
+      ],
+      "query_en": [
+        "ice core dating gas age ice age difference",
+        "ice core volcanic horizon stratigraphic correlation",
+        "ice core annual layer counting model dating"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "seismic_aftershock_triggering",
+      "name_zh": "地震触发与余震序列统计",
+      "name_en": "Seismic Triggering and Aftershock Statistics",
+      "family": "geoscience",
+      "tags": [
+        "cascade_failure",
+        "phase_transition",
+        "timing_scheduling",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "静态库仑应力变化解释余震空间丛集分布",
+        "余震衰减率服从 Omori-Utsu 修正公式",
+        "Gutenberg-Richter 震级频度关系与 b 值变化估计",
+        "地震台网目录完备震级 Mc 随时间校正"
+      ],
+      "query_en": [
+        "Coulomb stress change aftershock triggering",
+        "modified Omori law aftershock decay",
+        "earthquake catalog completeness magnitude Mc estimation"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "volcanic_magma_overpressure",
+      "name_zh": "火山岩浆囊超压与喷发前兆",
+      "name_en": "Volcanic Magma Chamber Overpressure",
+      "family": "geoscience",
+      "tags": [
+        "phase_transition",
+        "feedback_delay",
+        "flow_control",
+        "cascade_failure"
+      ],
+      "mechanisms": [
+        "挥发分过饱和出溶推动岩浆囊内压升高",
+        "深部岩浆补给注入引起囊体膨胀与应力积累",
+        "InSAR 地表形变与倾斜仪地震计联合反演岩浆位置",
+        "围岩破裂临界超压触发岩浆上升通道形成"
+      ],
+      "query_en": [
+        "magma chamber overpressure volatile exsolution eruption",
+        "volcanic magma recharge InSAR deformation modeling",
+        "magmatic volatile saturation critical pressure"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "debris_flow_surges",
+      "name_zh": "泥石流阵流与沟道堵塞溃决",
+      "name_en": "Debris Flow Surges and Dam-break Dynamics",
+      "family": "geoscience",
+      "tags": [
+        "cascade_failure",
+        "spatial_spreading",
+        "phase_transition",
+        "material_cycle"
+      ],
+      "mechanisms": [
+        "沟道滑坡堰塞体堵断水流后瞬时溃决成流",
+        "粗大颗粒龙头停积与后续低阻流体绕越追越",
+        "暴雨入渗使松散堆积体达到液化临界含水率",
+        "泥位计与地声雷达流速联合多级预警"
+      ],
+      "query_en": [
+        "debris flow surge propagation bore front",
+        "landslide dam breach debris flow triggering",
+        "debris flow pore water pressure liquefaction initiation"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "karst_groundwater",
+      "name_zh": "岩溶地下水管道与裂隙流",
+      "name_en": "Karst Groundwater Conduit and Fracture Flow",
+      "family": "geoscience",
+      "tags": [
+        "flow_control",
+        "pathway_redundancy",
+        "spatial_spreading",
+        "feedback_delay"
+      ],
+      "mechanisms": [
+        "落水洞天窗集中降雨快速灌入补给",
+        "岩溶管道紊流与基质裂隙扩散流双层介质耦合",
+        "荧光素或食盐示踪连通试验追踪地下河路径",
+        "泉流量与浊度同步跃升判别快速管道流占优"
+      ],
+      "query_en": [
+        "karst aquifer conduit matrix flow dual porosity",
+        "karst tracer test underground river connection",
+        "karst spring hydrograph chemograph quickflow"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "estuarine_tidal_backwater",
+      "name_zh": "河口潮汐顶托与咸潮入侵",
+      "name_en": "Estuarine Tidal Backwater and Salt Intrusion",
+      "family": "hydrology_coastal",
+      "tags": [
+        "flow_control",
+        "timing_scheduling",
+        "feedback_delay",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "外海潮位抬升阻碍上游径流下泄形成壅水顶托",
+        "枯水期大潮期间咸潮锋面沿河口向上游推进",
+        "河口挡潮闸利用低潮开闸排涝高潮闭闸挡咸",
+        "闸泵联合调度匹配天文潮相位窗口"
+      ],
+      "query_en": [
+        "estuarine tidal backwater river discharge stage",
+        "saltwater intrusion estuary tidal cycle",
+        "tidal barrage sluice gate scheduling drainage salinity"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "stratigraphic_crosscutting",
+      "name_zh": "地层叠覆与地质切割关系",
+      "name_en": "Stratigraphic Superposition and Cross-cutting Relations",
+      "family": "geoscience",
+      "tags": [
+        "timing_scheduling",
+        "boundary_isolation",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "未倒转沉积地层下老上新叠覆律判序",
+        "断层或岩脉切割地层关系判定构造时代较晚",
+        "砾岩底砾岩中捕获砾石来源早于胶结地层",
+        "角度不整合与平行不整合面识别沉积间断时限"
+      ],
+      "query_en": [
+        "law of superposition cross-cutting relationships geology",
+        "unconformity recognition sedimentary hiatus stratigraphy",
+        "inclusion principle relative dating geology"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "radiocarbon_calibration",
+      "name_zh": "碳十四测年与校正曲线",
+      "name_en": "Radiocarbon Dating and Calibration Curves",
+      "family": "archaeology_chronology",
+      "tags": [
+        "calibration_drift",
+        "noisy_channel",
+        "sparse_signal"
+      ],
+      "mechanisms": [
+        "IntCal 大气放射性碳校正曲线将 BP 年龄转换为日历区间",
+        "树木年轮高精度系列样品建立年代标尺",
+        "海洋储库效应 Marine Reservoir Effect 本地偏移 ΔR 校正",
+        "OxCal 贝叶斯相位序列先验约束收窄沉积年代区间"
+      ],
+      "query_en": [
+        "IntCal radiocarbon calibration curve Bayesian",
+        "marine reservoir effect local offset radiocarbon",
+        "OxCal Bayesian chronological modeling sequence"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "dendrochronology_crossdating",
+      "name_zh": "树木年轮交叉定年",
+      "name_en": "Dendrochronological Cross-dating",
+      "family": "archaeology_chronology",
+      "tags": [
+        "calibration_drift",
+        "noisy_channel",
+        "spatial_spreading",
+        "sparse_signal"
+      ],
+      "mechanisms": [
+        "窄轮与特征宽轮序列图谱交叉匹配定年",
+        "树木缺轮与伪轮显微解剖鉴别",
+        "样本与区域标准年表滑动相关系数检验同步性",
+        "火灾或虫害后生长释放与抑制反应年鉴定"
+      ],
+      "query_en": [
+        "dendrochronology cross dating skeleton plot correlation",
+        "false ring missing ring microscopic identification",
+        "tree ring pointer years regional chronology verification"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "first_pass_loading_dose",
+      "name_zh": "药理首过效应与负荷剂量设计",
+      "name_en": "Pharmacokinetic First-pass Effect and Loading Dose",
+      "family": "medicine_pharmacy",
+      "tags": [
+        "flow_control",
+        "timing_scheduling",
+        "feedback_delay",
+        "material_cycle"
+      ],
+      "mechanisms": [
+        "胃肠道与肝脏首过代谢降低口服生物利用度 F 值",
+        "按表观分布容积与目标浓度计算负荷剂量迅速达标",
+        "维持剂量按清除率与给药间隔补充消除药量",
+        "缓控释制剂避免频繁给药峰谷波动"
+      ],
+      "query_en": [
+        "first pass metabolism oral bioavailability hepatic extraction",
+        "loading dose volume of distribution maintenance dose",
+        "steady state drug concentration dosing interval clearance"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "therapeutic_drug_window",
+      "name_zh": "血药浓度治疗窗监测",
+      "name_en": "Therapeutic Drug Monitoring Window",
+      "family": "medicine_pharmacy",
+      "tags": [
+        "hysteresis_recovery",
+        "timing_scheduling",
+        "feedback_delay",
+        "calibration_drift"
+      ],
+      "mechanisms": [
+        "最小有效浓度与最小中毒浓度界定治疗窗上下限",
+        "谷浓度统一在给药前即刻采样保证可比性",
+        "肾功能或肝酶诱导变化时按清除率调整个体剂量",
+        "血药浓度与临床疗效及不良反应联合判读"
+      ],
+      "query_en": [
+        "therapeutic drug monitoring trough concentration timing",
+        "narrow therapeutic index drug dose adjustment",
+        "vancomycin therapeutic drug monitoring clearance"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "radiotherapy_fractionation",
+      "name_zh": "放射治疗分次剂量与正常组织保护",
+      "name_en": "Radiotherapy Fractionation and Normal Tissue Protection",
+      "family": "medicine_pharmacy",
+      "tags": [
+        "timing_scheduling",
+        "boundary_isolation",
+        "degradation_aging",
+        "hysteresis_recovery"
+      ],
+      "mechanisms": [
+        "常规分次与加速超分次 BID 照射缩短总疗程间隔",
+        "分次间正常组织亚致死损伤修复时间保障",
+        "4R 原则评估肿瘤细胞再修复再增殖与再氧合",
+        "线性能量传递与线性二次模型换算不同分次等效生物剂量"
+      ],
+      "query_en": [
+        "radiotherapy fractionation normal tissue repair 4R",
+        "linear quadratic model biologically effective dose",
+        "hyperfractionation BID radiotherapy normal tissue sparing"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "emergency_triage",
+      "name_zh": "急诊临床预检分诊",
+      "name_en": "Emergency Department Triage",
+      "family": "public_health_clinical",
+      "tags": [
+        "priority_inversion",
+        "timing_scheduling",
+        "resource_scarcity",
+        "flow_control"
+      ],
+      "mechanisms": [
+        "五级分诊量表结合生命体征快速分级",
+        "候诊超时或病情恶化患者动态再分诊升级",
+        "红黄绿分区与复苏室抢救床位预检分流",
+        "高峰期轻症快速处理通道缓解非紧急占床"
+      ],
+      "query_en": [
+        "emergency department triage five level acuity",
+        "triage waiting time reassessment deterioration",
+        "emergency department patient flow surge capacity"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "westgard_quality_control",
+      "name_zh": "检验科室内质控 Westgard 规则",
+      "name_en": "Clinical Laboratory Westgard Quality Control Rules",
+      "family": "public_health_clinical",
+      "tags": [
+        "calibration_drift",
+        "hysteresis_recovery",
+        "noisy_channel",
+        "flow_control"
+      ],
+      "mechanisms": [
+        "Levey-Jennings 图绘制均值线与 ±1s/±2s/±3s 控制限",
+        "1_2s 作为警告规则触发后续多规则核查",
+        "1_3s 与 2_2s 识别随机误差漂移与系统偏倚",
+        "R_4s 判断同批高低水平质控品随机误差失控并暂停发报告"
+      ],
+      "query_en": [
+        "Westgard multirules 1-3s 2-2s R-4s clinical laboratory",
+        "Levey Jennings quality control internal quality control",
+        "laboratory systematic random error quality control rejection"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "hospital_contact_isolation",
+      "name_zh": "医院院感接触隔离",
+      "name_en": "Healthcare Contact Precautions",
+      "family": "public_health_clinical",
+      "tags": [
+        "boundary_isolation",
+        "spatial_spreading",
+        "cascade_failure",
+        "resource_scarcity"
+      ],
+      "mechanisms": [
+        "多重耐药菌患者单间隔离或同病原体同室安置",
+        "进入与离开隔离病房手卫生及手套隔离衣穿脱顺序",
+        "床栏呼叫器等高频接触表面终末清洁消毒",
+        "连续病原学复查阴性达标后解除隔离医嘱"
+      ],
+      "query_en": [
+        "contact precautions multidrug resistant organisms transmission",
+        "hospital isolation room environmental cleaning terminal disinfection",
+        "contact isolation discontinuation criteria healthcare"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "contact_tracing_epi",
+      "name_zh": "流行病学接触者追踪",
+      "name_en": "Epidemiological Contact Tracing",
+      "family": "public_health_clinical",
+      "tags": [
+        "spatial_spreading",
+        "timing_scheduling",
+        "boundary_isolation",
+        "information_asymmetry"
+      ],
+      "mechanisms": [
+        "病例定义与传染性窗口期精确回溯暴露事件",
+        "密切接触者风险分级纳入医学观察期限管理",
+        "重建病例接触网络识别超级传播节点",
+        "电话核实社区协查与多源活动轨迹交叉补全失访线索"
+      ],
+      "query_en": [
+        "contact tracing exposure window infectious period",
+        "contact network super spreading event epidemiology",
+        "contact tracing completion interval outbreak control"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "surgical_instrument_count",
+      "name_zh": "外科手术器械与敷料清点",
+      "name_en": "Surgical Count of Instruments and Sponges",
+      "family": "public_health_clinical",
+      "tags": [
+        "credit_assignment",
+        "redundancy_resilience",
+        "flow_control",
+        "hysteresis_recovery"
+      ],
+      "mechanisms": [
+        "手术开始前关腔前关腔后双人同时唱点核对",
+        "器械基数清单与包装标识逐一对应登记",
+        "术中追加敷料器械立即记录不得随意剪移碎片",
+        "清点数目不符立即停止缝合关闭并启动术中影像查找"
+      ],
+      "query_en": [
+        "surgical sponge instrument count retained surgical items",
+        "surgical count discrepancy intraoperative radiograph policy",
+        "retained foreign body prevention counting protocol"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "supercompensation_training",
+      "name_zh": "运动训练超量恢复与周期负荷",
+      "name_en": "Athletic Supercompensation and Training Periodization",
+      "family": "sports_outdoor",
+      "tags": [
+        "hysteresis_recovery",
+        "degradation_aging",
+        "timing_scheduling",
+        "feedback_delay"
+      ],
+      "mechanisms": [
+        "负荷刺激后疲劳下降与机能超量恢复时相安排",
+        "渐进超负荷递增训练量与强度刺激适应",
+        "减量周降低训练负荷消除疲劳保留训练适应",
+        "晨脉心率变异性与主观疲劳评分 RPE 联合监控恢复"
+      ],
+      "query_en": [
+        "supercompensation training load recovery timing",
+        "periodization taper fatigue fitness performance",
+        "heart rate variability RPE monitoring athlete recovery"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "weightlifting_bailout",
+      "name_zh": "举重深蹲保护架与失败卸力",
+      "name_en": "Barbell Squat Spotter Arms and Bailout Safety",
+      "family": "sports_outdoor",
+      "tags": [
+        "boundary_isolation",
+        "redundancy_resilience",
+        "timing_scheduling",
+        "cascade_failure"
+      ],
+      "mechanisms": [
+        "保护架托杠高度调至最低杠位略上方限制失控坠落行程",
+        "冲击极限重量前预演向后坐低触架与起身路线",
+        "力竭失败时顺势向后坐触保护架并及时松手脱离杠铃",
+        "双人保护员站侧后方同步提拉口令一致防单侧偏载"
+      ],
+      "query_en": [
+        "barbell squat safety spotter arms height failure bailout",
+        "weightlifting spotting technique squat escape",
+        "powerlifting squat rack pin height safety"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "lead_climbing_protection",
+      "name_zh": "攀岩先锋挂片与绳索保护",
+      "name_en": "Lead Climbing Protection and Belaying",
+      "family": "sports_outdoor",
+      "tags": [
+        "redundancy_resilience",
+        "timing_scheduling",
+        "cascade_failure",
+        "feedback_delay"
+      ],
+      "mechanisms": [
+        "先锋攀登沿途将快挂扣入膨胀螺栓挂片并挂入主绳",
+        "挂片位置避开岩壁棱角降低冲坠摆荡撞击风险",
+        "管式或 assisted braking 保护器保持制动端不松手",
+        "控制绳距避免过松产生过大冲坠系数或绳皮摩擦卡绳"
+      ],
+      "query_en": [
+        "lead climbing quickdraw clipping fall factor",
+        "climbing belay technique rope slack fall distance",
+        "sport climbing leader fall pendulum protection placement"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "sailing_tacking_layline",
+      "name_zh": "帆船迎风换舷与抵近线判断",
+      "name_en": "Sailing Tacking and Layline Strategy",
+      "family": "sports_outdoor",
+      "tags": [
+        "timing_scheduling",
+        "boundary_isolation",
+        "calibration_drift",
+        "noisy_channel"
+      ],
+      "mechanisms": [
+        "迎风换舷横过风向中心线时主帆受风转向过渡",
+        "实时风向摆角与航向偏角判断是否进入迎风目标区域",
+        "根据对地航线 COG 抵近迎风偏线 layline 再换舷",
+        "转舵速度与帆索释放收紧配合防船头顶风停船 in irons"
+      ],
+      "query_en": [
+        "sailing tacking maneuver wind angle heading",
+        "upwind layline sailing current wind shift",
+        "sailing in irons tacking rudder momentum"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "go_sacrifice_thickness",
+      "name_zh": "围棋弃子与厚薄转换",
+      "name_en": "Go Sacrifice and Thickness Strategy",
+      "family": "games_strategy",
+      "tags": [
+        "budget_allocation",
+        "spatial_spreading",
+        "timing_scheduling",
+        "credit_assignment"
+      ],
+      "mechanisms": [
+        "弃小就大舍弃低子效棋子换取外势先手",
+        "弃子整形在对方包围中构筑完整外围棋形",
+        "外势厚味朝向开阔侧扩张避免厚势撞厚势",
+        "实地与厚势转换时点结合盘面剩余大场价值判断"
+      ],
+      "query_en": [
+        "Go strategy sacrifice technique thickness sabaki",
+        "go whole board strategy thickness overconcentration",
+        "baduk sacrifice exchange outside influence"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "bridge_bidding_information",
+      "name_zh": "桥牌叫牌信息交换",
+      "name_en": "Contract Bridge Bidding Conventions",
+      "family": "games_strategy",
+      "tags": [
+        "preference_revelation",
+        "information_asymmetry",
+        "combinatorial_search",
+        "sparse_signal"
+      ],
+      "mechanisms": [
+        "开叫与应叫约定限定花色长度区间与大牌点力范围",
+        "限制性再叫逐步收窄同伴持牌牌型分布空间",
+        "罗马关键张 Blackwood 问叫核查 A 与控制张数量",
+        "阻击性跳叫抬高对手叫牌层级压缩其信息交换空间"
+      ],
+      "query_en": [
+        "bridge bidding conventions hand evaluation point range",
+        "Roman key card Blackwood slam bidding controls",
+        "preemptive opening bidding competitive space bridge"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "theatre_cue_chain",
+      "name_zh": "戏剧舞台调度与 cue 信号链",
+      "name_en": "Theatre Stage Management and Cue Chains",
+      "family": "performing_music",
+      "tags": [
+        "timing_scheduling",
+        "feedback_delay",
+        "pathway_redundancy"
+      ],
+      "mechanisms": [
+        "舞台监督通过 cue light 与通话耳机下达灯光音响机械执行口令",
+        "standby 预警与 go 执行分离给技术部门预留反应提前量",
+        "换景推台路径与演员上下场走位交叉错峰规划",
+        "合成排练中 cue-to-cue 跳段串联验证衔接点与安全锁定"
+      ],
+      "query_en": [
+        "stage management cue calling standby go theatre",
+        "theatre technical rehearsal cue to cue lighting sound",
+        "stage automation cue interlock safety choreography"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "orchestral_counterpoint",
+      "name_zh": "管弦乐对位织体与配器密度",
+      "name_en": "Orchestral Counterpoint and Scoring Density",
+      "family": "performing_music",
+      "tags": [
+        "budget_allocation",
+        "timing_scheduling",
+        "noisy_channel",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "多声部独立旋律线条保持音区间隔避免声部交叉浑浊",
+        "随高潮推进分层叠加声部调节配器织体密度",
+        "主奏旋律置于高音或明亮音色区保障穿透全奏声场",
+        "管乐呼吸断句与弦乐换弓点错落编排维持长线条"
+      ],
+      "query_en": [
+        "orchestration texture density balance melody",
+        "orchestral counterpoint instrumental ranges doubling",
+        "orchestral score dynamics voicing clarity"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "jazz_harmonic_improvisation",
+      "name_zh": "爵士即兴和声框架内变奏",
+      "name_en": "Jazz Improvisation within Harmonic Frameworks",
+      "family": "performing_music",
+      "tags": [
+        "explore_exploit",
+        "combinatorial_search",
+        "timing_scheduling"
+      ],
+      "mechanisms": [
+        "II-V-I 和弦进行内选择和弦内音与延伸音构建旋律",
+        "经过音邻音与倚音解决至目标和弦音引导声部进行",
+        "切分反拍重音与跨小节长乐句错位打破小节线束缚",
+        "短动机重复模进变形在严格曲式循环中发展即兴段落"
+      ],
+      "query_en": [
+        "jazz improvisation ii-V-I chord tones voice leading",
+        "jazz melodic motive development rhythmic displacement",
+        "jazz improvisation constraint harmony creativity"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "museum_lux_hours",
+      "name_zh": "博物馆展品照度与曝光预算",
+      "name_en": "Museum Lighting and Lux-hour Exposure Budgeting",
+      "family": "conservation_archives",
+      "tags": [
+        "budget_allocation",
+        "degradation_aging",
+        "calibration_drift",
+        "resource_scarcity"
+      ],
+      "mechanisms": [
+        "纸绢纺织品低照度上限与年累积 lux-hours 曝光量预算",
+        "书画展品展期轮换与暗房休眠期恢复光照预算",
+        "滤除紫外辐射并采用低紫外 LED 照明光谱",
+        "照度计定期校准与展柜内照度巡检记录"
+      ],
+      "query_en": [
+        "museum lighting lux hours annual exposure budget",
+        "light damage museum textiles paper rotation illuminance",
+        "museum UV filtering lighting conservation"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "scroll_mounting_reversible",
+      "name_zh": "书画装裱与可逆修复",
+      "name_en": "Chinese Scroll Mounting and Reversible Conservation",
+      "family": "conservation_archives",
+      "tags": [
+        "degradation_aging",
+        "hysteresis_recovery",
+        "material_cycle",
+        "boundary_isolation"
+      ],
+      "mechanisms": [
+        "小麦淀粉去除面筋调配低浓度可逆浆糊",
+        "命纸与覆背纸分层托裱分散局部应力",
+        "全色接笔染料色度调至略浅于原画心避免盖过原迹",
+        "温水润涨软化旧浆层实现最小干预可揭旧重裱"
+      ],
+      "query_en": [
+        "Chinese scroll mounting wheat starch paste reversibility",
+        "paper painting conservation remounting minimal intervention",
+        "archival adhesive reversibility paper conservation"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "archival_retention_appraisal",
+      "name_zh": "档案保管期限与价值鉴定",
+      "name_en": "Archival Appraisal and Retention Scheduling",
+      "family": "conservation_archives",
+      "tags": [
+        "information_asymmetry",
+        "budget_allocation",
+        "resource_scarcity",
+        "credit_assignment"
+      ],
+      "mechanisms": [
+        "依据凭证价值情报价值与机构职能来源鉴定档案价值",
+        "档案保管期限表区分永久定期三十与十年保管档次",
+        "到期档案组织鉴定小组复审而非到期自动销毁",
+        "销毁清册审批监销与销毁记录永久留存"
+      ],
+      "query_en": [
+        "archival appraisal records retention schedule value",
+        "records lifecycle appraisal destruction authorization",
+        "archival value assessment provenance evidence"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "precision_dimensional_metrology",
+      "name_zh": "几何量精密测量误差补偿",
+      "name_en": "Precision Dimensional Metrology and Error Compensation",
+      "family": "precision_metrology",
+      "tags": [
+        "calibration_drift",
+        "feedback_delay",
+        "noisy_channel"
+      ],
+      "mechanisms": [
+        "千分尺测杆轴线与标尺平行对齐减小阿贝误差",
+        "三坐标测量机恒温 20°C 等温并按材料线膨胀系数补偿热膨胀",
+        "接触测头红宝石球半径标定与测力方向余弦误差修正",
+        "千分尺棘轮恒力装置消除操作者施加测力差异"
+      ],
+      "query_en": [
+        "micrometer Abbe error cosine error metrology",
+        "coordinate measuring machine thermal expansion compensation",
+        "CMM probe qualification stylus radius calibration force"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "mass_traceability_uncertainty",
+      "name_zh": "质量溯源链与标准物质不确定度",
+      "name_en": "Mass Traceability and Certified Reference Material Uncertainty",
+      "family": "precision_metrology",
+      "tags": [
+        "calibration_drift",
+        "noisy_channel",
+        "credit_assignment",
+        "budget_allocation"
+      ],
+      "mechanisms": [
+        "砝码检定证书逐级溯源至国家质量计量基准",
+        "天平台防震台水平调节与防风罩隔离气流扰动",
+        "标准物质证书给定标准值及扩展不确定度传递修正量值",
+        "重复性测量合成标准不确定度并编制不确定度预算表"
+      ],
+      "query_en": [
+        "mass metrology traceability chain calibration weights",
+        "certified reference material uncertainty budget GUM",
+        "analytical balance vibration draft error uncertainty"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "photolithography_overlay",
+      "name_zh": "光刻套刻对准与焦深控制",
+      "name_en": "Photolithography Overlay Alignment and Focus Control",
+      "family": "precision_metrology",
+      "tags": [
+        "calibration_drift",
+        "feedback_delay",
+        "spatial_spreading"
+      ],
+      "mechanisms": [
+        "套刻标记与对准照明波长选择兼顾底层金属反射信号强度",
+        "晶圆面内旋转放大率与热膨胀畸变模型实时补偿",
+        "曝光离焦量与数值孔径焦深窗口控制防线条桥连",
+        "显影后线宽与套刻量量测结果通过 APC 反馈修正后续曝光参数"
+      ],
+      "query_en": [
+        "lithography overlay alignment metrology mark asymmetry",
+        "photolithography focus exposure matrix depth of focus",
+        "lithography advanced process control APC overlay feedback"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "ndt_method_selection",
+      "name_zh": "焊接无损检测方法选择与判伤",
+      "name_en": "Nondestructive Testing Method Selection for Welds",
+      "family": "craft_manufacturing",
+      "tags": [
+        "sparse_signal",
+        "noisy_channel",
+        "credit_assignment",
+        "boundary_isolation"
+      ],
+      "mechanisms": [
+        "射线检测擅长发现气孔夹渣等体积型缺陷并留存底片影像",
+        "超声脉冲回波利用缺陷反射回波检测厚焊缝内部未熔合裂纹",
+        "磁粉检测仅适用于铁磁性材料表层与近表面细微裂纹",
+        "渗透检测依靠毛细作用与显像剂放大非多孔材料开口缺陷"
+      ],
+      "query_en": [
+        "NDT method selection radiographic ultrasonic magnetic particle",
+        "ultrasonic phased array weld defect detection signal",
+        "liquid penetrant testing surface breaking discontinuity indication"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "boiler_three_element_control",
+      "name_zh": "锅炉汽包水位三冲量控制",
+      "name_en": "Boiler Drum Level Three-element Control",
+      "family": "thermal_energy",
+      "tags": [
+        "feedback_delay",
+        "flow_control",
+        "hysteresis_recovery",
+        "cascade_failure"
+      ],
+      "mechanisms": [
+        "汽包水位蒸汽流量给水流量三冲量组合调节给水阀",
+        "负荷突增蒸汽流量前馈提前补偿虚假水位假上升现象",
+        "给水流量副环快速抑制给水压力扰动",
+        "汽包水位高低报警与极低水位 MFT 联锁停炉保护边界"
+      ],
+      "query_en": [
+        "boiler drum level three element control shrink swell",
+        "steam flow feedforward drum level cascade control",
+        "boiler drum level protection trip setpoint"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "turbine_thermal_stress_start",
+      "name_zh": "汽轮机热应力启停曲线控制",
+      "name_en": "Steam Turbine Thermal Stress Start-up Curves",
+      "family": "thermal_energy",
+      "tags": [
+        "feedback_delay",
+        "timing_scheduling",
+        "degradation_aging",
+        "hysteresis_recovery"
+      ],
+      "mechanisms": [
+        "主蒸汽再热蒸汽温度与高压缸转子金属温度匹配防冷冲击",
+        "热应力限制器根据温差计算许用负荷变化率约束升负荷",
+        "冷态温态热态启动采用不同冲转与暖机保温平台",
+        "冲转前低速盘车消除停机后转子上下缸温差热弯曲"
+      ],
+      "query_en": [
+        "steam turbine start-up thermal stress rotor temperature matching",
+        "turbine startup curve soak platform thermal stress limiter",
+        "turbine rotor bow turning gear pre start warm up"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "grid_underfrequency_load_shedding",
+      "name_zh": "电网低频减载与安全稳定控制",
+      "name_en": "Power System Underfrequency Load Shedding",
+      "family": "power_electrical",
+      "tags": [
+        "feedback_delay",
+        "cascade_failure",
+        "priority_inversion",
+        "budget_allocation"
+      ],
+      "mechanisms": [
+        "系统频率偏差与频率变化率 df/dt 联合判别功率缺额",
+        "低频减载按频率档次分轮次切除预分配可中断负荷",
+        "重要保安负荷列入不减载白名单避免停电次生风险",
+        "低频恢复额定值后延时确认再分级重合被切负荷"
+      ],
+      "query_en": [
+        "underfrequency load shedding frequency rate of change relay",
+        "power system load shedding stages restoration coordination",
+        "frequency instability cascading outage load shedding"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "grid_black_start",
+      "name_zh": "电网黑启动与孤网恢复",
+      "name_en": "Power Grid Black Start and Restoration",
+      "family": "power_electrical",
+      "tags": [
+        "pathway_redundancy",
+        "redundancy_resilience",
+        "timing_scheduling",
+        "cascade_failure"
+      ],
+      "mechanisms": [
+        "选用具备自启动能力的柴油发电机或抽水蓄能水电机组建立初始电源",
+        "黑启动电源带厂用电恢复关键机组辅助电源再逐步扩充",
+        "空充输电线路与变压器时分批投入控制励磁涌流与过电压",
+        "孤网频率电压稳定后与主网同期并列恢复互联"
+      ],
+      "query_en": [
+        "power system black start restoration procedure",
+        "black start cranking path auxiliary load energization",
+        "islanded grid resynchronization voltage frequency control"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "transformer_inrush_relay",
+      "name_zh": "变压器励磁涌流抑制与差动保护",
+      "name_en": "Transformer Inrush Current and Differential Protection",
+      "family": "power_electrical",
+      "tags": [
+        "hysteresis_recovery",
+        "phase_transition",
+        "credit_assignment",
+        "noisy_channel"
+      ],
+      "mechanisms": [
+        "铁芯磁化曲线滞回特性与剩磁方向决定合闸偏磁深度",
+        "控制断路器选相合闸角避开铁芯磁通饱和峰值",
+        "励磁涌流富含二次谐波利用二次谐波制动防止差动保护误动",
+        "差动保护动作电流与制动电流比值斜率区分内部故障与外部穿越性扰动"
+      ],
+      "query_en": [
+        "transformer inrush current controlled switching point on wave",
+        "transformer differential protection second harmonic restraint",
+        "transformer core remanence saturation magnetizing inrush"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "protection_relay_grading",
+      "name_zh": "继电保护选择性与级差配合",
+      "name_en": "Protective Relay Coordination and Grading",
+      "family": "power_electrical",
+      "tags": [
+        "boundary_isolation",
+        "priority_inversion",
+        "timing_scheduling",
+        "redundancy_resilience"
+      ],
+      "mechanisms": [
+        "上下级保护动作电流与动作时间级差确保故障点就近切除",
+        "定时限过电流保护按阶梯时限从末端向电源侧递增",
+        "差动保护用电流互感器边界精确限定保护区防止越级跳闸",
+        "远后备保护作为主保护拒动时延时兜底但避免正常级联误动"
+      ],
+      "query_en": [
+        "protective relay coordination time current grading margin",
+        "overcurrent relay selectivity backup protection grading",
+        "protection coordination study time current curves selectivity"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "pv_pid_recovery",
+      "name_zh": "光伏组件电势诱导衰减与恢复",
+      "name_en": "Photovoltaic Potential-induced Degradation and Recovery",
+      "family": "power_electrical",
+      "tags": [
+        "degradation_aging",
+        "hysteresis_recovery",
+        "feedback_delay",
+        "credit_assignment"
+      ],
+      "mechanisms": [
+        "高温高湿高系统电压条件下钠离子迁移引发 PID 机理诊断",
+        "采用抗 PID 封装胶膜或电池边框接地电位优化抑制漏电流",
+        "夜间施加反向偏压促使离子回迁恢复组件功率",
+        "定期测试组件 IV 曲线最大功率并与初始标称功率比对验证恢复量"
+      ],
+      "query_en": [
+        "photovoltaic potential induced degradation recovery voltage",
+        "PID resistant encapsulant module leakage current",
+        "solar module PID night voltage recovery IV curve"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "ship_lock_leveling",
+      "name_zh": "船闸水位平衡与分段输水",
+      "name_en": "Ship Lock Water Leveling and Filling Control",
+      "family": "maritime_port",
+      "tags": [
+        "flow_control",
+        "feedback_delay",
+        "timing_scheduling",
+        "boundary_isolation"
+      ],
+      "mechanisms": [
+        "输水廊道阀门分段开启速率控制限制闸室灌水流速",
+        "闸室与下游水位平齐误差小于允许值后再开人字闸门",
+        "输水阀门关闭后设置稳水段时间消散闸室余波",
+        "中间渠道水位衔接控制防止串联船闸超额耗水"
+      ],
+      "query_en": [
+        "navigation lock filling emptying valve opening rate",
+        "ship lock leveling time water surface fluctuation",
+        "ship lock hydraulic filling system mooring force"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "port_crane_rehandle",
+      "name_zh": "港口岸桥与集装箱堆场翻箱优化",
+      "name_en": "Port Container Yard Stacking and Reshuffling",
+      "family": "maritime_port",
+      "tags": [
+        "combinatorial_search",
+        "spatial_spreading",
+        "priority_inversion",
+        "timing_scheduling"
+      ],
+      "mechanisms": [
+        "出口集装箱按目的港装船贝位与重量分区进场堆放",
+        "堆场贝位层位分配最小化卸船时压箱翻箱次数",
+        "箱区翻箱序列搜索平衡提箱先后顺序与倒箱冲突",
+        "岸桥作业顺序与水平集卡调度协同减少交叉等待"
+      ],
+      "query_en": [
+        "container yard reshuffling minimization block stacking",
+        "container terminal bay allocation export containers",
+        "quay crane yard truck scheduling interference"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "railway_block_interlocking",
+      "name_zh": "铁路闭塞与车站联锁进路",
+      "name_en": "Railway Block Signalling and Interlocking",
+      "family": "rail_operations",
+      "tags": [
+        "boundary_isolation",
+        "timing_scheduling",
+        "pathway_redundancy",
+        "resource_scarcity"
+      ],
+      "mechanisms": [
+        "自动闭塞分区轨道电路占用检查保证闭塞分区同时只准一列车占用",
+        "进路排列时道岔转换至规定位置并锁闭后信号机才开放",
+        "敌对进路与迎面错误解锁通过联锁逻辑严格互斥",
+        "列车全部出清区段并经三点检查确认后实现进路延时解锁"
+      ],
+      "query_en": [
+        "railway interlocking route locking conflicting routes",
+        "track circuit block occupancy three aspect signalling",
+        "railway signalling interlocking logic route release"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "air_traffic_ground_delay",
+      "name_zh": "航空地面等待与放行时刻分配",
+      "name_en": "Air Traffic Ground Delay Programs",
+      "family": "transport_aviation",
+      "tags": [
+        "queue_congestion",
+        "flow_control",
+        "feedback_delay",
+        "timing_scheduling"
+      ],
+      "mechanisms": [
+        "地面等待程序 GDP 将空中积压前移至起飞机场地面等待",
+        "流量管理向航班分配受控起飞时间 CTOT 与起飞时间窗",
+        "终端区接受率 AAR 随天气容量下降时动态调整地面延误名单",
+        "延误时间可置换机制允许航空公司在航班间交换放行时刻"
+      ],
+      "query_en": [
+        "air traffic flow management ground delay program",
+        "controlled departure time CTOT slot allocation",
+        "airport acceptance rate capacity ground delay program"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "flight_diversion_decision",
+      "name_zh": "航班备降决策点与燃油预算",
+      "name_en": "Flight Diversion Decision and Fuel Planning",
+      "family": "transport_aviation",
+      "tags": [
+        "timing_scheduling",
+        "resource_scarcity",
+        "budget_allocation",
+        "phase_transition"
+      ],
+      "mechanisms": [
+        "航路备降决策点核对剩余燃油与备降最低油量门限",
+        "目的地与备降场实况天气能见度跑道状况低于运行标准触发备降评估",
+        "机载燃油冻洁点与天气备降边际油量要求联动决策",
+        "盘旋等待燃油消耗超过预算阈值前果断转向可用备降机场"
+      ],
+      "query_en": [
+        "flight diversion decision fuel threshold alternate airport",
+        "aircraft contingency fuel diversion airport weather minima",
+        "flight crew diversion decision making go around fuel"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    },
+    {
+      "id": "colregs_collision_rules",
+      "name_zh": "国际海上避碰规则与责任分配",
+      "name_en": "COLREGs Collision Avoidance Rules",
+      "family": "maritime_port",
+      "tags": [
+        "preference_revelation",
+        "timing_scheduling",
+        "boundary_isolation",
+        "information_asymmetry"
+      ],
+      "mechanisms": [
+        "交叉相遇局面有他船在本船右舷者负有让路责任",
+        "对遇局面两船各自向右转向从他船左舷通过",
+        "让路船应及早采取大幅度行动宽裕让清他船并保持清晰易察",
+        "直航船在让路船显然未遵章行动且构成紧迫危险时可独立转向避碰"
+      ],
+      "query_en": [
+        "COLREGs give-way stand-on vessel crossing situation",
+        "COLREGs early substantial action close quarters situation",
+        "marine collision avoidance COLREGs manoeuvre signal"
+      ],
+      "cliche_for": [],
+      "near_cs": false
+    }
+  ]
+}

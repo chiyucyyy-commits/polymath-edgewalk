@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "project_context": "Describe the user's project(s), current decision, and what counts as a useful next step.",
+  "learning_roots": [
+    {
+      "label": "Project A",
+      "index_path": "docs/每日认知拓展/index.md",
+      "kind": "project_archive"
+    }
+  ],
+  "bohrium": {
+    "knowledge_bases": [],
+    "preferred_tools": [
+      "bohr kb search",
+      "bohr paper search",
+      "bohr wiki search",
+      "bohr lkm search"
+    ],
+    "fallback_tools": [
+      "paper_search",
+      "web_search",
+      "web_fetch"
+    ]
+  },
+  "archive": {
+    "markdown_dir": "docs/每日认知拓展",
+    "index_path": "docs/每日认知拓展/index.md",
+    "html_renderer": "",
+    "style_profile": {
+      "banned_phrases": [
+        "不是……而是……",
+        "至关重要",
+        "不可或缺",
+        "值得注意的是"
+      ],
+      "min_cjk": 1800,
+      "max_cjk": 2600
+    }
+  }
+}

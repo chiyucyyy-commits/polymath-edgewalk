@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "mode": "standard",
+  "language": "zh",
+  "title": "",
+  "date": "2026-12-24",
+  "question": "",
+  "decision": "",
+  "constraints": [],
+  "summary": "",
+  "frame": {
+    "restated_question": "",
+    "current_frame": "",
+    "disciplines": [],
+    "assumptions": [
+      {
+        "id": "A1",
+        "text": "",
+        "status": "inferred",
+        "evidence": ""
+      }
+    ],
+    "scale": {
+      "time": "",
+      "space": "",
+      "organization": ""
+    },
+    "evidence_standard": "",
+    "success_criterion": "",
+    "known_unknowns": []
+  },
+  "boundaries": [],
+  "bridges": [],
+  "stress_tests": [],
+  "verification": {
+    "discriminating_question": "",
+    "hypotheses": [],
+    "minimal_test": "",
+    "data_or_sources": [],
+    "decision_rule": "",
+    "cost_estimate": "",
+    "stop_condition": ""
+  },
+  "cognitive_update": {
+    "before": [],
+    "after": [],
+    "discarded": [],
+    "new_questions": [],
+    "next_review_trigger": ""
+  },
+  "limitations": [],
+  "evidence": [],
+  "search_log": [],
+  "why_fewer_bridges": ""
+}
